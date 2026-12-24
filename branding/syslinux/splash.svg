@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="sBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050a14"/>
+      <stop offset="0.5" stop-color="#0a1426"/>
+      <stop offset="1" stop-color="#14284e"/>
+    </linearGradient>
+    <radialGradient id="sGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sCrow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f6ff"/>
+      <stop offset="1" stop-color="#8fb2ee"/>
+    </linearGradient>
+    <linearGradient id="sWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#sBg)"/>
+  <circle cx="500" cy="180" r="240" fill="url(#sGlow)"/>
+  <g transform="translate(300 150) scale(0.72)">
+    <path d="M150 386 C164 300 204 236 268 204 C286 168 322 146 362 152 L458 178 L388 212 C382 240 362 264 336 280 C362 304 380 338 388 386 C342 364 304 352 276 350 C246 382 206 398 168 398 C160 398 154 392 150 386 Z" fill="url(#sCrow)"/>
+    <path d="M214 322 C252 268 318 244 372 242 C342 276 322 308 316 350 C282 330 248 322 214 322 Z" fill="url(#sWing)"/>
+    <circle cx="352" cy="186" r="9" fill="#f5b84a"/>
+  </g>
+</svg>

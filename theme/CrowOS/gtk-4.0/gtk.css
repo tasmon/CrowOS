@@ -1,0 +1,68 @@
+/* CrowOS GTK 4 theme (light). GTK 4 apps that use libadwaita keep
+   libadwaita's own styling; this file styles plain GTK 4 apps. */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-light.css");
+
+@define-color accent_bg_color #2563eb;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #2563eb;
+@define-color window_bg_color #f4f7fd;
+@define-color window_fg_color #0f1b33;
+@define-color view_bg_color #ffffff;
+@define-color view_fg_color #0f1b33;
+@define-color headerbar_bg_color #eef3fb;
+@define-color headerbar_fg_color #0f1b33;
+@define-color card_bg_color #ffffff;
+@define-color card_fg_color #0f1b33;
+@define-color dialog_bg_color #ffffff;
+@define-color dialog_fg_color #0f1b33;
+@define-color popover_bg_color #ffffff;
+@define-color popover_fg_color #0f1b33;
+@define-color borders #d5e0f2;
+
+window,
+.background {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+
+headerbar {
+  background-color: @headerbar_bg_color;
+  border-bottom: 1px solid @borders;
+  min-height: 42px;
+}
+
+button {
+  border-radius: 8px;
+}
+
+button.suggested-action {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+entry,
+textview,
+list,
+gridview {
+  border-radius: 8px;
+}
+
+popover > contents,
+popover > arrow {
+  border-radius: 10px;
+}
+
+progressbar > trough > progress {
+  background-color: @accent_bg_color;
+}
+
+switch:checked {
+  background-color: @accent_bg_color;
+  border-color: @accent_bg_color;
+}
+
+checkbutton > check:checked,
+radiobutton > radio:checked {
+  background-color: @accent_bg_color;
+  border-color: @accent_bg_color;
+}

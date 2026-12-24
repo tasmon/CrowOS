@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="gBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050a14"/>
+      <stop offset="0.5" stop-color="#0a1426"/>
+      <stop offset="1" stop-color="#14284e"/>
+    </linearGradient>
+    <radialGradient id="gGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.70"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gGlow2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.40"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gCrow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f6ff"/>
+      <stop offset="0.5" stop-color="#cfe0ff"/>
+      <stop offset="1" stop-color="#7ea4e8"/>
+    </linearGradient>
+    <linearGradient id="gWing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <filter id="gBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#gBg)"/>
+  <circle cx="1500" cy="420" r="560" fill="url(#gGlow)"/>
+  <circle cx="260" cy="900" r="480" fill="url(#gGlow2)"/>
+  <g filter="url(#gBlur)" opacity="0.7">
+    <path d="M1250 640 C1290 420 1400 280 1560 210 C1610 120 1700 80 1800 95 L2030 155 L1855 225 C1840 290 1790 345 1725 380 C1780 430 1820 505 1838 600 C1730 550 1640 525 1575 520 C1505 590 1425 625 1345 640 Z" fill="#3b82f6"/>
+  </g>
+  <g transform="translate(1160 200) scale(1.45)">
+    <path d="M150 386 C164 300 204 236 268 204 C286 168 322 146 362 152 L458 178 L388 212 C382 240 362 264 336 280 C362 304 380 338 388 386 C342 364 304 352 276 350 C246 382 206 398 168 398 C160 398 154 392 150 386 Z" fill="url(#gCrow)"/>
+    <path d="M214 322 C252 268 318 244 372 242 C342 276 322 308 316 350 C282 330 248 322 214 322 Z" fill="url(#gWing)"/>
+    <circle cx="352" cy="186" r="9" fill="#f5b84a"/>
+    <circle cx="355" cy="183" r="3.2" fill="#0a1120"/>
+  </g>
+  <rect x="0" y="0" width="1920" height="1080" fill="none" stroke="#1e3a8a" stroke-width="6" opacity="0.55"/>
+</svg>
