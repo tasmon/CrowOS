@@ -1,0 +1,291 @@
+/* CrowOS GTK 3 theme (dark). Original artwork and styling. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color theme_bg_color #0d1628;
+@define-color theme_base_color #111d35;
+@define-color theme_fg_color #e8effc;
+@define-color theme_text_color #e8effc;
+@define-color theme_selected_bg_color #4f8cff;
+@define-color theme_selected_fg_color #ffffff;
+@define-color insensitive_bg_color #15213a;
+@define-color insensitive_fg_color #7f8fae;
+@define-color borders #22345a;
+@define-color theme_unfocused_bg_color #0b1322;
+@define-color theme_unfocused_fg_color #b9c7e2;
+@define-color crow_accent #4f8cff;
+@define-color crow_accent_hover #6ea3ff;
+@define-color crow_card #111d35;
+@define-color crow_card_border #23375f;
+@define-color crow_sidebar #0b1424;
+@define-color crow_window #0d1628;
+
+* {
+  -GtkWidget-focus-line-width: 0;
+  -GtkWidget-focus-padding: 0;
+}
+
+window,
+.background {
+  background-color: @crow_window;
+  color: @theme_fg_color;
+}
+
+headerbar,
+.titlebar {
+  background-image: linear-gradient(to bottom, #14213c, #0e1a30);
+  border-bottom: 1px solid @crow_card_border;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  min-height: 42px;
+  padding: 2px 6px;
+  box-shadow: none;
+  color: @theme_fg_color;
+}
+
+headerbar:backdrop {
+  background-image: none;
+  background-color: #0f1b31;
+}
+
+headerbar .title {
+  font-weight: 600;
+  color: @theme_fg_color;
+}
+
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  margin: 0 2px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  color: #d7e3f8;
+  transition: background-color 120ms ease;
+}
+
+headerbar button.titlebutton:hover,
+.titlebar button.titlebutton:hover {
+  background-color: #25395f;
+  color: #ffffff;
+}
+
+headerbar button.titlebutton.close:hover {
+  background-color: #e81123;
+  color: #ffffff;
+}
+
+button {
+  background-image: none;
+  background-color: @crow_card;
+  color: @theme_fg_color;
+  border: 1px solid @crow_card_border;
+  border-radius: 8px;
+  padding: 6px 14px;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+button:hover {
+  background-color: #1b2c4e;
+  border-color: #365089;
+}
+
+button:active,
+button:checked {
+  background-color: @crow_accent;
+  border-color: @crow_accent;
+  color: #ffffff;
+}
+
+button:disabled {
+  background-color: @insensitive_bg_color;
+  color: @insensitive_fg_color;
+  border-color: #1c2d4c;
+}
+
+button.suggested-action,
+button.default {
+  background-color: @crow_accent;
+  border-color: @crow_accent;
+  color: #ffffff;
+}
+
+button.suggested-action:hover,
+button.default:hover {
+  background-color: @crow_accent_hover;
+}
+
+button.destructive-action {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+entry,
+spinbutton,
+combobox button,
+combobox entry {
+  background-image: none;
+  background-color: #0c1629;
+  color: @theme_fg_color;
+  border: 1px solid @crow_card_border;
+  border-radius: 8px;
+  padding: 6px 10px;
+  caret-color: @crow_accent;
+  box-shadow: none;
+}
+
+entry:focus,
+spinbutton:focus,
+combobox button:focus {
+  border-color: @crow_accent;
+  box-shadow: 0 0 0 2px alpha(@crow_accent, 0.30);
+}
+
+entry selection {
+  background-color: @crow_accent;
+  color: #ffffff;
+}
+
+popover,
+popover.background,
+menu,
+context-menu {
+  background-color: #121e37;
+  color: @theme_fg_color;
+  border: 1px solid @crow_card_border;
+  border-radius: 10px;
+}
+
+menuitem:hover {
+  background-color: #1d2f52;
+  border-radius: 6px;
+}
+
+row,
+list row {
+  border-radius: 8px;
+  padding: 4px 6px;
+}
+
+row:hover,
+list row:hover {
+  background-color: #182845;
+}
+
+row:selected,
+list row:selected {
+  background-color: @crow_accent;
+  color: #ffffff;
+}
+
+.sidebar,
+stacksidebar list {
+  background-color: @crow_sidebar;
+  border-right: 1px solid @crow_card_border;
+  padding: 6px;
+}
+
+.sidebar row:selected,
+stacksidebar row:selected {
+  background-color: #1b3057;
+  color: #dbe8ff;
+  border-radius: 8px;
+}
+
+notebook > header {
+  background-color: transparent;
+  border-color: @crow_card_border;
+}
+
+notebook > header tab {
+  border-radius: 8px 8px 0 0;
+  padding: 6px 14px;
+  color: #a9b9d8;
+}
+
+notebook > header tab:checked {
+  background-color: @crow_card;
+  color: @crow_accent;
+  box-shadow: inset 0 -3px @crow_accent;
+}
+
+checkbutton check,
+radiobutton radio {
+  border: 1px solid #3a5284;
+  background-color: #0c1629;
+  border-radius: 6px;
+}
+
+checkbutton check:checked,
+radiobutton radio:checked {
+  background-color: @crow_accent;
+  border-color: @crow_accent;
+  color: #ffffff;
+}
+
+scrollbar slider {
+  background-color: #36507f;
+  border-radius: 8px;
+  min-width: 8px;
+  min-height: 8px;
+}
+
+scrollbar slider:hover {
+  background-color: #4a6aa3;
+}
+
+switch {
+  background-color: #22345a;
+  border-radius: 999px;
+  border: 1px solid #2f4775;
+}
+
+switch:checked {
+  background-color: @crow_accent;
+  border-color: @crow_accent;
+}
+
+switch slider {
+  background-color: #eaf1ff;
+  border-radius: 999px;
+  min-width: 18px;
+  min-height: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+progressbar progress {
+  background-image: none;
+  background-color: @crow_accent;
+  border-radius: 8px;
+}
+
+progressbar trough {
+  background-color: #1a2b4a;
+  border-radius: 8px;
+  min-height: 6px;
+}
+
+tooltip {
+  background-color: #eef4ff;
+  color: #0b1220;
+  border-radius: 8px;
+  border: 1px solid #b9cdf2;
+  padding: 4px 8px;
+}
+
+.card,
+frame > border {
+  border-radius: 10px;
+  border: 1px solid @crow_card_border;
+}
+
+separator {
+  background-color: @crow_card_border;
+  min-height: 1px;
+  min-width: 1px;
+}
