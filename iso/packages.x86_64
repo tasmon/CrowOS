@@ -1,0 +1,100 @@
+# CrowOS package list (x86_64)
+# Base system and live medium
+base
+linux
+linux-firmware
+intel-ucode
+amd-ucode
+mkinitcpio
+mkinitcpio-archiso
+sudo
+nano
+vim
+less
+man-db
+man-pages
+bash-completion
+syslinux
+grub
+efibootmgr
+dosfstools
+mtools
+os-prober
+ntfs-3g
+parted
+gpart
+squashfs-tools
+arch-install-scripts
+plymouth
+
+# Networking
+networkmanager
+wpa_supplicant
+iw
+wireless-regdb
+modemmanager
+usb_modeswitch
+usbutils
+pciutils
+iproute2
+iputils
+openssh
+
+# GNOME desktop (latest available in Arch)
+gnome-shell
+gnome-session
+gnome-settings-daemon
+gnome-control-center
+gnome-keyring
+gnome-menus
+gnome-shell-extensions
+gnome-themes-extra
+gdm
+nautilus
+gnome-terminal
+gnome-text-editor
+gnome-screenshot
+file-roller
+gnome-software
+gnome-disk-utility
+gvfs
+gvfs-mtp
+gvfs-smb
+
+# Wayland, portals, audio
+mesa
+xorg-xwayland
+xdg-user-dirs
+xdg-user-dirs-gtk
+xdg-desktop-portal
+xdg-desktop-portal-gnome
+xdg-desktop-portal-gtk
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+
+# Fonts and icons
+noto-fonts
+noto-fonts-emoji
+ttf-dejavu
+adwaita-icon-theme
+adwaita-cursors
+
+# Theme and tooling
+gtk3
+gtk4
+librsvg
+dconf
+glib2
+unzip
+p7zip
+xdg-utils
+
+# Apps
+firefox
+flatpak
+
+# Installer
+calamares
