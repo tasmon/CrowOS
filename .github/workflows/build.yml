@@ -25,7 +25,7 @@ jobs:
 
       - name: Install archiso and build tools
         run: |
-          pacman -Syu --noconfirm --needed archiso git curl unzip python python-pyyaml python-tinycss2 python-pillow librsvg
+          pacman -Syu --noconfirm --needed archiso grub syslinux git curl unzip python python-pyyaml python-tinycss2 python-pillow librsvg
 
       - name: Render PNG artwork from SVG sources
         run: python3 scripts/render-assets.py
@@ -78,8 +78,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: CrowOS ${{ github.ref_name }}
-          generate_release_notes: true
           files: |
             dist/*.iso
             dist/SHA256SUMS
