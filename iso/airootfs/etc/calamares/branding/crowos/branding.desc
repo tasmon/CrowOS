@@ -1,0 +1,33 @@
+---
+# CrowOS Calamares branding
+componentName: "crowos"
+
+strings:
+  productName: "CrowOS"
+  shortProductName: "CrowOS"
+  version: "0.1"
+  shortVersion: "0.1"
+  versionedName: "CrowOS 0.1"
+  shortVersionedName: "CrowOS 0.1"
+  bootloaderEntryName: "CrowOS"
+  productUrl: "https://github.com/"
+  supportUrl: "https://github.com/"
+  releaseNotesUrl: "https://github.com/"
+
+images:
+  productLogo: "logo.png"
+  productIcon: "logo.png"
+  welcomeImage: "welcome.png"
+  sidebarBackground: "wallpaper.png"
+
+style:
+  sidebarBackground: "wallpaper.png"
+  sidebarText: "#ffffff"
+  sidebarTextSelect: "#4f8cff"
+
+stylesheet: "style.qss"
+
+window:
+  placement: "center"
+  width: 1000
+  height: 680

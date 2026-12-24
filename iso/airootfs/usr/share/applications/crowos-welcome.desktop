@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to CrowOS
+Comment=Take a quick tour of CrowOS
+Exec=/usr/local/bin/crowos-welcome
+Icon=crowos-logo
+Terminal=false
+Categories=GNOME;GTK;System;
+Keywords=CrowOS;welcome;tour;help;
+StartupNotify=true

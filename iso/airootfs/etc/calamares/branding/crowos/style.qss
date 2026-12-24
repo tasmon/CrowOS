@@ -1,0 +1,114 @@
+/* CrowOS Calamares style sheet */
+QMainWindow, QDialog, QWidget {
+    background-color: #0d1628;
+    color: #e8effc;
+    font-family: "Noto Sans", "DejaVu Sans", sans-serif;
+    font-size: 11pt;
+}
+
+QWidget#sidebar {
+    background-color: #091120;
+}
+
+QLabel#sidebarLabel {
+    color: #c7d7f4;
+    font-size: 12pt;
+}
+
+QLabel#sidebarTitle {
+    color: #ffffff;
+    font-size: 22pt;
+    font-weight: 700;
+}
+
+QLabel {
+    color: #e8effc;
+}
+
+QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QComboBox {
+    background-color: #101c33;
+    border: 1px solid #2a3f69;
+    border-radius: 8px;
+    padding: 6px 10px;
+    color: #eef4ff;
+    selection-background-color: #4f8cff;
+}
+
+QLineEdit:focus, QTextEdit:focus, QComboBox:focus {
+    border-color: #4f8cff;
+}
+
+QPushButton {
+    background-color: #14233f;
+    border: 1px solid #2a3f69;
+    border-radius: 8px;
+    padding: 8px 18px;
+    color: #eef4ff;
+}
+
+QPushButton:hover {
+    background-color: #1b3057;
+    border-color: #4f8cff;
+}
+
+QPushButton:default, QPushButton#nextButton {
+    background-color: #4f8cff;
+    border-color: #4f8cff;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+QPushButton:default:hover, QPushButton#nextButton:hover {
+    background-color: #6ea3ff;
+}
+
+QPushButton:disabled {
+    background-color: #16233c;
+    color: #6f83a8;
+    border-color: #1e3052;
+}
+
+QProgressBar {
+    background-color: #14233f;
+    border: 1px solid #2a3f69;
+    border-radius: 6px;
+    text-align: center;
+    color: #eef4ff;
+}
+
+QProgressBar::chunk {
+    background-color: #4f8cff;
+    border-radius: 5px;
+}
+
+QListWidget, QTreeWidget, QTableView {
+    background-color: #0f1b31;
+    alternate-background-color: #12213c;
+    border: 1px solid #2a3f69;
+    border-radius: 8px;
+    color: #e8effc;
+}
+
+QListWidget::item:selected, QTreeWidget::item:selected {
+    background-color: #26477f;
+    color: #ffffff;
+}
+
+QCheckBox, QRadioButton {
+    color: #e8effc;
+    spacing: 8px;
+}
+
+QTabBar::tab {
+    background-color: #14233f;
+    color: #c7d7f4;
+    border: 1px solid #2a3f69;
+    padding: 6px 14px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+QTabBar::tab:selected {
+    background-color: #4f8cff;
+    color: #ffffff;
+}

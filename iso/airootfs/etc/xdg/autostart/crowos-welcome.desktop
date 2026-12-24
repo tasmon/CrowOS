@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to CrowOS
+Comment=Shows the CrowOS welcome page on first login
+Exec=/usr/local/bin/crowos-welcome --first-run
+Icon=crowos-logo
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

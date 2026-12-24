@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Launch the CrowOS installer (Calamares) from the live session.
+set -euo pipefail
+
+if [[ "${EUID}" -eq 0 ]]; then
+    exec calamares "$@"
+fi
+
+if command -v sudo >/dev/null 2>&1; then
+    exec sudo -E calamares "$@"
+fi
+
+exec pkexec calamares "$@"

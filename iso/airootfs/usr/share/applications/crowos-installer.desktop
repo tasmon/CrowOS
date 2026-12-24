@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Install CrowOS
+Comment=Install CrowOS on this computer
+Exec=/usr/local/bin/crowos-installer
+Icon=crowos-logo
+Terminal=false
+Categories=System;Settings;
+Keywords=CrowOS;install;installer;setup;
+StartupNotify=true
