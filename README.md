@@ -147,7 +147,10 @@ sudo bash scripts/build-iso.sh
 
 The ISO is written to `out/`. The build script renders PNGs from SVG sources,
 stages the theme and branding into `iso/`, downloads the pinned extensions
-with SHA-256 checks, runs the static checks and then runs `mkarchiso`.
+with SHA-256 checks, runs the static checks, builds the Calamares installer
+package from its AUR source into `/repo`, and then runs `mkarchiso`.
+Calamares is not in the official Arch repositories, so the build compiles it
+(about 5 to 15 minutes) before building the ISO.
 
 Manual steps, if you prefer:
 
@@ -156,6 +159,7 @@ python3 scripts/render-assets.py
 bash scripts/stage-profile.sh
 bash scripts/fetch-extensions.sh
 python3 scripts/verify.py
+sudo bash scripts/build-calamares.sh
 sudo mkarchiso -v -w work -o out iso
 ```
 
@@ -209,5 +213,5 @@ and a QEMU boot are still needed. See **Known limits** above.
 
 ## Contributing and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). CrowOS is licensed under GPL-3.0; see
+See [CONTRIBUTING.md](CONTRIBUTING.md). CrowOS is free software; see
 [LICENSE](LICENSE). Third-party extensions keep their own licenses.

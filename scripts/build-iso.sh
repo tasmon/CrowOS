@@ -28,6 +28,9 @@ echo "[CrowOS] Fetching pinned GNOME Shell extensions..."
 echo "[CrowOS] Verifying project files..."
 python3 "$ROOT/scripts/verify.py"
 
+echo "[CrowOS] Building the Calamares installer package..."
+"$ROOT/scripts/build-calamares.sh"
+
 mkdir -p "$ROOT/out" "$ROOT/work"
 echo "[CrowOS] Building ISO (this takes a while)..."
 mkarchiso -v -w "$ROOT/work" -o "$ROOT/out" "$ROOT/iso"
