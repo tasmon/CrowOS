@@ -1,0 +1,41 @@
+name: Render PNG artwork
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "branding/**"
+      - "scripts/render-assets.py"
+      - ".github/workflows/render-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install render tools
+        run: pacman -Syu --noconfirm --needed git librsvg python python-pillow
+
+      - name: Render PNGs from SVG sources
+        run: python3 scripts/render-assets.py
+
+      - name: Commit rendered PNGs if they changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f branding
+          if git diff --cached --quiet; then
+            echo "No PNG changes to commit."
+            exit 0
+          fi
+          git commit -m "Render PNG artwork from SVG sources [skip ci]"
+          git push

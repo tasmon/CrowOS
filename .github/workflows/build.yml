@@ -1,0 +1,85 @@
+name: Build CrowOS ISO
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ISO (Arch container)
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install archiso and build tools
+        run: |
+          pacman -Syu --noconfirm --needed archiso git curl unzip python python-pyyaml python-tinycss2 python-pillow librsvg
+
+      - name: Render PNG artwork from SVG sources
+        run: python3 scripts/render-assets.py
+
+      - name: Stage theme and branding assets into the profile
+        run: bash scripts/stage-profile.sh
+
+      - name: Fetch pinned GNOME Shell extensions
+        run: bash scripts/fetch-extensions.sh
+
+      - name: Run static verification
+        run: python3 scripts/verify.py
+
+      - name: Build the ISO with mkarchiso
+        run: |
+          mkdir -p "$PWD/out"
+          mkarchiso -v -w "$PWD/work" -o "$PWD/out" "$PWD/iso"
+
+      - name: Write SHA256 checksum
+        run: |
+          cd out
+          sha256sum ./*.iso > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crowos-iso
+          path: |
+            out/*.iso
+            out/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Attach ISO to GitHub release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download ISO artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: crowos-iso
+          path: dist
+
+      - name: Publish release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: CrowOS ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/*.iso
+            dist/SHA256SUMS

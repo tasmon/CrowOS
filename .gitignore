@@ -1,0 +1,32 @@
+# Build output
+/work/
+/out/
+
+# Rendered PNG artwork (run scripts/render-assets.py). CI also commits
+# rendered PNGs back to the repository with the asset render workflow.
+/branding/logo/*.png
+/branding/wallpaper/*.png
+/branding/grub/background.png
+/branding/grub/pixmaps/
+/branding/syslinux/splash.png
+/branding/plymouth/ring.png
+/branding/plymouth/bar_bg.png
+/branding/plymouth/bar_fill.png
+
+# Staged build products copied into the archiso profile by scripts/stage-profile.sh
+/iso/airootfs/usr/share/themes/
+/iso/airootfs/usr/share/plymouth/themes/
+/iso/airootfs/usr/share/backgrounds/crowos/
+/iso/airootfs/usr/share/crowos/crowos-logo.svg
+/iso/airootfs/usr/share/pixmaps/crowos-logo.png
+/iso/airootfs/usr/share/icons/hicolor/scalable/apps/crowos-logo.svg
+/iso/airootfs/usr/share/icons/hicolor/scalable/actions/crowos-symbolic.svg
+/iso/airootfs/usr/share/icons/hicolor/256x256/apps/crowos-logo.png
+/iso/airootfs/etc/calamares/branding/crowos/*.png
+/iso/grub/themes/
+/iso/syslinux/splash.png
+/iso/airootfs/usr/share/gnome-shell/extensions/
+
+# Python cache
+__pycache__/
+*.pyc
