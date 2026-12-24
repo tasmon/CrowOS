@@ -1,0 +1,28 @@
+{
+  "arcmenu@arcmenu.com": {
+    "name": "ArcMenu",
+    "version_name": "70.0",
+    "upstream": "https://gitlab.com/arcmenu/ArcMenu",
+    "url": "https://extensions.gnome.org/review/download/75483.shell-extension.zip",
+    "sha256": "ef414c90dcb5f2b0c6ccb5f8e59fd9963c584789d3d8d26740ddb731100c4b40",
+    "license": "GPL-3.0-or-later"
+  },
+  "dash-to-dock@micxgx.gmail.com": {
+    "name": "Dash to Dock",
+    "version_name": "extensions.gnome.org-v111",
+    "version": 111,
+    "upstream": "https://github.com/ubuntu/dash-to-dock",
+    "url": "https://github.com/ubuntu/dash-to-dock/releases/download/extensions.gnome.org-v111/dash-to-dock@micxgx.gmail.com.zip",
+    "sha256": "b6812069989e6d29c059707ad8d82a163eb44f7127899ec7f0920ee75207fb99",
+    "license": "GPL-2.0-or-later"
+  },
+  "rounded-window-corners@fxgn": {
+    "name": "Rounded Window Corners Reborn",
+    "version_name": "26",
+    "version": 26,
+    "upstream": "https://github.com/flexagoon/rounded-window-corners",
+    "url": "https://extensions.gnome.org/review/download/78149.shell-extension.zip",
+    "sha256": "5c9e7b1b3def34c7fabb2054bb128a65394017eadd902f1606b0aedd506d8c2f",
+    "license": "GPL-3.0-or-later"
+  }
+}

@@ -1,0 +1,64 @@
+# CrowOS GRUB theme
+# Uses the default GRUB font loaded by grub.cfg (no custom font files needed).
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#050a14"
+terminal-box: "terminal_*.png"
+terminal-border: 1
+terminal-left: 5%
+terminal-top: 5%
+terminal-width: 90%
+terminal-height: 85%
+
++ label {
+  id = "__title__"
+  text = "CrowOS"
+  left = 10%
+  top = 18%
+  width = 80%
+  height = 10%
+  align = "left"
+  color = "#ffffff"
+}
+
++ label {
+  id = "__subtitle__"
+  text = "CrowOS Live"
+  left = 10%
+  top = 26%
+  width = 80%
+  height = 5%
+  align = "left"
+  color = "#9fb4da"
+}
+
++ boot_menu {
+  left = 8%
+  top = 38%
+  width = 56%
+  height = 42%
+  item_color = "#c7d7f4"
+  selected_item_color = "#ffffff"
+  item_height = 38
+  item_padding = 8
+  item_spacing = 6
+  icon_width = 26
+  icon_height = 26
+  item_icon_space = 10
+  menu_pixmap_style = "menu_*.png"
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
++ progress_bar {
+  id = "__timeout__"
+  left = 10%
+  top = 88%
+  width = 30%
+  height = 10
+  text_color = "#9fb4da"
+  fg_color = "#4f8cff"
+  bg_color = "#1a2b4a"
+  border_color = "#2f4775"
+  show_text = true
+}

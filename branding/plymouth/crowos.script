@@ -1,0 +1,97 @@
+# CrowOS Plymouth script theme.
+# Draws the wallpaper, the CrowOS logo and a soft pulsing indicator.
+
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+
+# Background
+background = Image("background.png");
+background = background.Scale(screen_width, screen_height);
+background_sprite = Sprite(background);
+background_sprite.SetPosition(0, 0);
+background_sprite.SetZ(-100);
+
+# Logo, centered a little above the middle
+logo = Image("logo.png");
+logo_width = logo.GetWidth();
+logo_height = logo.GetHeight();
+logo_x = (screen_width - logo_width) / 2;
+logo_y = (screen_height - logo_height) / 2 - 40;
+logo_sprite = Sprite(logo);
+logo_sprite.SetPosition(logo_x, logo_y);
+logo_sprite.SetZ(10);
+
+# Soft pulsing bloom ring behind the progress indicator
+ring_image = Image("ring.png");
+ring_width = ring_image.GetWidth();
+ring_height = ring_image.GetHeight();
+ring_x = (screen_width - ring_width) / 2;
+ring_y = (screen_height - ring_height) / 2 + 150;
+ring_sprite = Sprite(ring_image);
+ring_sprite.SetPosition(ring_x, ring_y);
+ring_sprite.SetZ(5);
+ring_sprite.SetOpacity(0.35, 0.35);
+
+# Progress bar across the lower middle
+bar_width = 360;
+bar_height = 6;
+bar_x = (screen_width - bar_width) / 2;
+bar_y = screen_height - 150;
+
+bar_bg = Image("bar_bg.png");
+bar_bg = bar_bg.Scale(bar_width, bar_height);
+bar_bg_sprite = Sprite(bar_bg);
+bar_bg_sprite.SetPosition(bar_x, bar_y);
+bar_bg_sprite.SetZ(11);
+
+bar_fill = Image("bar_fill.png");
+bar_fill_sprite = Sprite(bar_fill);
+bar_fill_sprite.SetPosition(bar_x, bar_y);
+bar_fill_sprite.SetZ(12);
+
+# Message text
+message_sprite = Sprite();
+message_sprite.SetPosition(bar_x, bar_y - 34);
+
+fun refresh_callback() {
+  progress = Plymouth.GetBootProgress();
+  if (progress < 0) {
+    progress = 0;
+  }
+  if (progress > 1) {
+    progress = 1;
+  }
+
+  fill_width = Math.Int(bar_width * progress);
+  if (fill_width > 0) {
+    scaled_fill = bar_fill.Scale(fill_width, bar_height);
+    bar_fill_sprite.SetImage(scaled_fill);
+  }
+
+  # Gentle breathing of the bloom ring
+  pulse = 0.30 + 0.20 * Math.Sin(Plymouth.GetDate().GetMillisecond() / 700);
+  ring_sprite.SetOpacity(pulse, pulse);
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+fun display_message_callback(text) {
+  message_image = Image.Text(text, 0.72, 0.82, 0.98);
+  message_sprite.SetImage(message_image);
+  message_sprite.SetPosition((screen_width - message_image.GetWidth()) / 2, bar_y - 34);
+}
+
+Plymouth.SetDisplayMessageFunction(display_message_callback);
+
+fun display_normal_callback() {
+  logo_sprite.SetOpacity(1);
+  bar_bg_sprite.SetOpacity(1);
+  bar_fill_sprite.SetOpacity(1);
+}
+
+fun display_password_callback(prompt, bullets) {
+  display_message_callback(prompt + bullets);
+}
+
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+Plymouth.SetDisplayPasswordFunction(display_password_callback);

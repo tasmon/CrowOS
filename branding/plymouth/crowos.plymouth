@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=CrowOS
+Description=CrowOS boot splash with the CrowOS crow
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/crowos
+ScriptFile=/usr/share/plymouth/themes/crowos/crowos.script
