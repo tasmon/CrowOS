@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to CrowOS</title>
+<style>
+  :root {
+    --navy: #0b1220;
+    --navy-2: #111d35;
+    --card: rgba(17, 29, 53, 0.82);
+    --border: rgba(79, 140, 255, 0.30);
+    --text: #e8effc;
+    --muted: #a9b9d8;
+    --accent: #4f8cff;
+    --gold: #f5b84a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    color: var(--text);
+    font-family: "Noto Sans", "Segoe UI", "DejaVu Sans", sans-serif;
+    background: var(--navy);
+    background-image:
+      linear-gradient(120deg, rgba(5, 10, 20, 0.78), rgba(10, 20, 38, 0.55)),
+      url("file:///usr/share/backgrounds/crowos/crowos-dark.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  header img {
+    width: 84px;
+    height: 84px;
+    border-radius: 22px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+  h1 {
+    margin: 0;
+    font-size: 2.3rem;
+    letter-spacing: 0.02em;
+  }
+  .tagline {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    margin-bottom: 22px;
+  }
+  .hero h2 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+  }
+  .hero p {
+    margin: 0 0 8px;
+    line-height: 1.55;
+    color: #d7e3f8;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(120, 150, 210, 0.22);
+    border-radius: 16px;
+    padding: 20px 22px;
+    transition: transform 120ms ease, border-color 120ms ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    flex: none;
+  }
+  .dot.gold { background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+  .card p, .card li {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .card ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .card li { margin-bottom: 4px; }
+  kbd {
+    background: #0a1426;
+    border: 1px solid #2a3f69;
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-family: "Noto Sans Mono", monospace;
+    font-size: 0.85em;
+    color: #eef4ff;
+  }
+  a { color: #8fb8ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer {
+    margin-top: 28px;
+    text-align: center;
+    color: #8094b8;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="file:///usr/share/pixmaps/crowos-logo.png" alt="CrowOS logo">
+    <div>
+      <h1>Welcome to CrowOS</h1>
+      <p class="tagline">A calm, fast desktop. GNOME, shaped like Windows 11, with Flatpak built in.</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Try it, then install it</h2>
+    <p>You are running the CrowOS live desktop. Everything works from the USB stick or ISO without changing your disk.</p>
+    <p>When you are ready, open <strong>Install CrowOS</strong> from the app menu or the desktop. The installer covers language, keyboard, disk layout, your user account and the boot loader.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3><span class="dot"></span> Start menu and dock</h3>
+      <p>Click the crow button at the bottom left to open the Start menu. The dock sits at the bottom center, like Windows 11. Press <kbd>Super</kbd> and type to search apps and files.</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span> Apps that get work done</h3>
+      <ul>
+        <li><strong>Files</strong> - browse disks and network shares</li>
+        <li><strong>Firefox</strong> - the web browser</li>
+        <li><strong>Text Editor</strong> - plain and rich text</li>
+        <li><strong>Terminal</strong> - press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></li>
+        <li><strong>Screenshot</strong>, <strong>Archive Manager</strong>, <strong>Settings</strong></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="dot gold"></span> Flatpak and Flathub</h3>
+      <p>Flatpak is installed and Flathub is set up as a remote. Open <strong>Software</strong> to install apps, or run <kbd>flatpak install flathub &lt;app-id&gt;</kbd> in a terminal.</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span> Make it yours</h3>
+      <p>Open <strong>Settings &rarr; Appearance</strong> to switch between light and dark mode and pick an accent color. The CrowOS light wallpaper is in <code>/usr/share/backgrounds/crowos/</code>.</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot"></span> Window controls like Windows 11</h3>
+      <p>Minimize, maximize and close buttons are on the right. Windows have rounded corners, and the top panel stays out of your way.</p>
+    </div>
+    <div class="card">
+      <h3><span class="dot gold"></span> Need help?</h3>
+      <p>Read the project README, open an issue, or explore Flathub for more apps:</p>
+      <ul>
+        <li><a href="https://flathub.org/">flathub.org</a></li>
+        <li><a href="https://help.gnome.org/">GNOME help</a></li>
+        <li><a href="https://wiki.archlinux.org/">Arch Linux wiki</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>CrowOS 0.1 &middot; Built on Arch Linux &middot; Original CrowOS artwork and theme</footer>
+</div>
+</body>
+</html>
