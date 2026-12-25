@@ -1,0 +1,194 @@
+name: Test CrowOS ISO boot
+
+on:
+  workflow_dispatch:
+    inputs:
+      iso_url:
+        description: ISO download URL
+        required: true
+        default: https://github.com/tasmon/crowos/releases/download/v0.1.1/crowos-2026.12.25-x86_64.iso
+      label:
+        description: Run label
+        required: false
+        default: live-boot-test
+
+permissions:
+  contents: read
+
+jobs:
+  qemu:
+    name: QEMU boot test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-system-x86 qemu-utils ovmf xorriso python3-pil
+
+      - name: Check KVM
+        run: |
+          ls -l /dev/kvm || true
+          grep -cE 'vmx|svm' /proc/cpuinfo || true
+          sudo chmod 666 /dev/kvm 2>/dev/null || true
+
+      - name: Download ISO
+        env:
+          ISO_URL: ${{ inputs.iso_url }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/boot"
+          curl -fsSL -o "$RUNNER_TEMP/crowos.iso" "$ISO_URL"
+          ls -lh "$RUNNER_TEMP/crowos.iso"
+
+      - name: Prepare ISO copy with serial console logging
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          xorriso -osirrox on -indev crowos.iso -extract /boot/grub/grub.cfg grub.cfg 2>/dev/null || cp grub.cfg grub.cfg.orig
+          sed -i 's/quiet splash/quiet splash console=ttyS0 loglevel=7/g' grub.cfg
+          if xorriso -indev crowos.iso -outdev test.iso -boot_image any replay \
+              -map grub.cfg /boot/grub/grub.cfg >xorriso.log 2>&1; then
+            echo "test.iso remastered with serial console"
+          else
+            echo "remaster failed, using original ISO"
+            cat xorriso.log || true
+            cp crowos.iso test.iso
+          fi
+
+      - name: Boot in QEMU and capture screenshots
+        run: |
+          set -u
+          cd "$RUNNER_TEMP"
+          qemu-img create -f qcow2 disk.qcow2 32G
+          OVMF_CODE=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -1)
+          OVMF_VARS=$(ls /usr/share/OVMF/OVMF_VARS_4M.fd /usr/share/OVMF/OVMF_VARS.fd 2>/dev/null | head -1)
+          cp "$OVMF_VARS" ovmf_vars.fd
+          qemu-system-x86_64 \
+            -enable-kvm -cpu host -m 4096 -smp 2 -machine q35 \
+            -drive if=pflash,format=raw,readonly=on,file="$OVMF_CODE" \
+            -drive if=pflash,format=raw,file=ovmf_vars.fd \
+            -cdrom test.iso \
+            -drive file=disk.qcow2,if=virtio,format=qcow2 \
+            -device virtio-vga -display none \
+            -serial file:serial.log \
+            -qmp unix:qmp.sock,server,nowait \
+            -netdev user,id=n0 -device virtio-net-pci,netdev=n0 \
+            -no-reboot >qemu.log 2>&1 &
+          QPID=$!
+          sleep 2
+          python3 - "$QPID" <<'PY'
+          import json, os, socket, subprocess, sys, time
+          pid = int(sys.argv[1])
+          s = socket.socket(socket.AF_UNIX)
+          for _ in range(30):
+              try:
+                  s.connect("qmp.sock")
+                  break
+              except OSError:
+                  time.sleep(1)
+          f = s.makefile("rwb")
+          f.readline()
+          def cmd(obj):
+              f.write((json.dumps(obj) + "\n").encode())
+              f.flush()
+              try:
+                  return f.readline().decode()
+              except Exception as exc:
+                  return str(exc)
+          print("qmp:", cmd({"execute": "qmp_capabilities"}).strip())
+          start = time.time()
+          marks = [20, 50, 80, 120, 180, 240, 300, 360]
+          for mark in marks:
+              while time.time() - start < mark:
+                  time.sleep(1)
+              alive = os.path.exists(f"/proc/{pid}")
+              print(f"--- t={mark}s alive={alive}")
+              if not alive:
+                  break
+              out = cmd({"execute": "screendump", "arguments": {"filename": f"shot-{mark}.ppm"}})
+              print("screendump:", out.strip()[:120])
+          print("query-status:", cmd({"execute": "query-status"}).strip()[:200])
+          PY
+          sleep 1
+          for p in shot-*.ppm; do
+            [ -f "$p" ] && python3 -c "from PIL import Image; Image.open('$p').save('${p%.ppm}.png')"
+          done
+          ls -la shot-*.png 2>/dev/null || true
+          echo "===== serial.log tail ====="
+          tail -n 160 serial.log 2>/dev/null || true
+          echo "===== serial errors ====="
+          grep -inE 'error|fail|denied|not found|panic|segfault|warn' serial.log 2>/dev/null | tail -n 80 || true
+          echo "===== qemu.log ====="
+          cat qemu.log || true
+          kill "$QPID" 2>/dev/null || true
+          cp -v serial.log qemu.log shot-*.png "$GITHUB_WORKSPACE/" 2>/dev/null || true
+
+      - name: Upload boot artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-test-qemu
+          path: |
+            serial.log
+            qemu.log
+            shot-*.png
+          if-no-files-found: warning
+          retention-days: 7
+
+  virtualbox:
+    name: VirtualBox boot test
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    steps:
+      - name: Install VirtualBox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq virtualbox linux-headers-$(uname -r) || \
+            sudo apt-get install -y -qq virtualbox
+          sudo rmmod kvm_intel kvm 2>/dev/null || true
+          sudo modprobe vboxdrv || true
+          lsmod | grep -i vbox || true
+          VBoxManage --version || true
+          ls -l /dev/kvm || true
+
+      - name: Download ISO
+        env:
+          ISO_URL: ${{ inputs.iso_url }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/boot"
+          curl -fsSL -o "$RUNNER_TEMP/crowos.iso" "$ISO_URL"
+          ls -lh "$RUNNER_TEMP/crowos.iso"
+
+      - name: Boot VM and capture VirtualBox screenshots
+        run: |
+          set -u
+          cd "$RUNNER_TEMP"
+          VBoxManage --version || exit 1
+          mkdir -p "$RUNNER_TEMP/vm"
+          VBoxManage createvm --name crowos --ostype ArchLinux_64 --register --basefolder "$RUNNER_TEMP/vm"
+          VBoxManage modifyvm crowos --memory 4096 --cpus 2 --vram 128 --graphicscontroller vmsvga --nic1 nat --audio-enabled off --ioapic on
+          VBoxManage createmedium disk --filename "$RUNNER_TEMP/vm/crowos-disk.vdi" --size 32768
+          VBoxManage storagectl crowos --name SATA --add sata --controller IntelAhci
+          VBoxManage storageattach crowos --storagectl SATA --port 0 --device 0 --type dvddrive --medium "$RUNNER_TEMP/crowos.iso"
+          VBoxManage storageattach crowos --storagectl SATA --port 1 --device 0 --type hdd --medium "$RUNNER_TEMP/vm/crowos-disk.vdi"
+          VBoxManage startvm crowos --type headless || exit 1
+          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            sleep 30
+            VBoxManage controlvm crowos screenshotpng "shot-${i}.png" 2>/dev/null || echo "screenshot $i failed"
+          done
+          VBoxManage showvminfo crowos --machinereadable | grep -E 'VMState|Graphics' || true
+          VBoxManage controlvm crowos poweroff 2>/dev/null || true
+          ls -la shot-*.png 2>/dev/null || true
+          cp -v shot-*.png "$GITHUB_WORKSPACE/" 2>/dev/null || true
+
+      - name: Upload VirtualBox artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-test-virtualbox
+          path: |
+            shot-*.png
+            VBox.log
+          if-no-files-found: warning
+          retention-days: 7
