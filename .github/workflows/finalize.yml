@@ -25,7 +25,7 @@ jobs:
           unzip -o -q /tmp/art/art.zip shot-01-desktop.png -d /tmp/art
           cp /tmp/art/shot-01-desktop.png docs/screenshots/virtualbox-desktop.png
           ls -l docs/screenshots/virtualbox-desktop.png
-          python3 -c "from PIL import Image; im=Image.open('docs/screenshots/virtualbox-desktop.png'); print(im.size, im.mode); assert im.size == (1280, 800)"
+          python3 -c "import struct; d=open('docs/screenshots/virtualbox-desktop.png','rb').read(24); w,h=struct.unpack('>II', d[16:24]); print(w,h); assert (w,h)==(1280,800)"
       - name: Commit screenshot and remove temporary test workflows
         run: |
           set -euo pipefail
@@ -33,6 +33,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -f .github/workflows/install-test.yml .github/workflows/test-boot.yml .github/workflows/vb-test.yml .github/workflows/finalize.yml
           git add -A docs/screenshots/virtualbox-desktop.png .github/workflows
-          git commit -m "Add VirtualBox desktop screenshot and remove temporary test workflows" -m "🤖 Generated with Freebuff
-Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "Add VirtualBox desktop screenshot and remove temporary test workflows" -m "Generated with Freebuff"
           git push origin HEAD:main
