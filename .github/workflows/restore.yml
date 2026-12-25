@@ -15,12 +15,17 @@ jobs:
           fetch-depth: 0
       - name: Restore full files from the previous commit and remove Windows wording
         run: |
-          set -euo pipefail
-          git checkout 4c70b94d -- \
-            theme/CrowOS/gnome-shell/gnome-shell.css \
-            iso/airootfs/usr/share/themes/CrowOS/gnome-shell/gnome-shell.css \
-            branding/wallpaper/crowos-wallpaper-dark.svg \
-            CONTRIBUTING.md
+          echo "HEAD=$(git rev-parse HEAD)"
+          git cat-file -t 4c70b94d
+          git checkout 4c70b94d -- theme/CrowOS/gnome-shell/gnome-shell.css
+          echo "restored css"
+          ls -l theme/CrowOS/gnome-shell/gnome-shell.css
+          git checkout 4c70b94d -- iso/airootfs/usr/share/themes/CrowOS/gnome-shell/gnome-shell.css
+          echo "restored staged css"
+          git checkout 4c70b94d -- branding/wallpaper/crowos-wallpaper-dark.svg
+          echo "restored svg"
+          git checkout 4c70b94d -- CONTRIBUTING.md
+          echo "restored contributing"
           sed -i 's/and applies CrowOS colors and Windows 11 style geometry on top\./and applies CrowOS colors and CrowOS geometry on top./' \
             theme/CrowOS/gnome-shell/gnome-shell.css \
             iso/airootfs/usr/share/themes/CrowOS/gnome-shell/gnome-shell.css
@@ -31,6 +36,7 @@ jobs:
           sed -i 's/GNOME 51 desktop, a Windows 11 style layout, original crow branding, Flatpak/GNOME 51 desktop, original crow branding, Flatpak/' \
             CONTRIBUTING.md
           rm -f docs/screenshots/make_mockups.py
+          echo "done"
       - name: Commit and remove this workflow
         run: |
           set -euo pipefail
