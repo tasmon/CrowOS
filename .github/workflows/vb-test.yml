@@ -9,13 +9,16 @@ on:
       press_enter:
         required: false
         default: "yes"
+      firmware:
+        required: false
+        default: "efi"
 
 permissions:
   contents: read
 
 jobs:
   vbox:
-    name: VirtualBox EFI boot with serial log
+    name: VirtualBox ${{ inputs.firmware }} boot with serial log
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -37,8 +40,17 @@ jobs:
           curl -fsSL -o crowos.iso "$ISO_URL"
           xorriso -osirrox on -indev crowos.iso -extract /boot/grub/grub.cfg grub.cfg 2>/dev/null
           sed -i 's/quiet splash/quiet splash console=ttyS0 loglevel=7 systemd.journald.forward_to_console=1/g' grub.cfg
-          xorriso -indev crowos.iso -outdev test.iso -boot_image any replay \
-            -map grub.cfg /boot/grub/grub.cfg >xorriso.log 2>&1 || cp crowos.iso test.iso
+          xorriso -osirrox on -indev crowos.iso -extract /boot/syslinux/archiso_sys-linux.cfg syslinux.cfg 2>/dev/null || true
+          sed -i 's/quiet splash/quiet splash console=ttyS0 loglevel=7 systemd.journald.forward_to_console=1/g' syslinux.cfg
+          if xorriso -indev crowos.iso -outdev test.iso -boot_image any replay \
+              -map grub.cfg /boot/grub/grub.cfg \
+              -map syslinux.cfg /boot/syslinux/archiso_sys-linux.cfg >xorriso.log 2>&1; then
+            echo "test.iso remastered"
+          else
+            echo "remaster failed"
+            cat xorriso.log || true
+            cp crowos.iso test.iso
+          fi
 
       - name: Boot VirtualBox VM
         run: |
@@ -47,7 +59,7 @@ jobs:
           rm -f vbox-serial.log shot-*.png
           mkdir -p vm
           VBoxManage createvm --name crowos --ostype ArchLinux_64 --register --basefolder "$RUNNER_TEMP/vm"
-          VBoxManage modifyvm crowos --firmware efi --memory 4096 --cpus 2 --vram 128 \
+          VBoxManage modifyvm crowos --firmware "${{ inputs.firmware }}" --memory 4096 --cpus 2 --vram 128 \
             --graphicscontroller vmsvga --nic1 nat --audio-enabled off --ioapic on
           VBoxManage modifyvm crowos --uart1 0x3F8 4 --uartmode1 file "$RUNNER_TEMP/vbox-serial.log"
           VBoxManage createmedium disk --filename "$RUNNER_TEMP/vm/disk.vdi" --size 32768
