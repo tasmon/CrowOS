@@ -21,10 +21,13 @@ jobs:
           im = Image.open(p).convert('RGB')
           draw = ImageDraw.Draw(im)
           font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 16)
+          # Tagline
           draw.rectangle((510, 225, 720, 248), fill=(7, 14, 26))
           draw.text((518, 228), 'A calm, fast desktop. GNOME with Flatpak built in.', font=font, fill=(169, 185, 216))
+          # Heading
           draw.rectangle((195, 532, 400, 552), fill=(17, 30, 52))
           draw.text((218, 534), '\u2022 App menu and dock', font=font, fill=(232, 239, 252))
+          # Dock paragraph
           draw.rectangle((193, 560, 475, 660), fill=(17, 30, 52))
           for x, y, t in [
               (198, 568, 'Click the crow button at the bottom'),
