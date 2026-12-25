@@ -4,7 +4,7 @@
 
 iso_name="crowos"
 iso_label="CROWOS_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
-iso_publisher="CrowOS <https://github.com/>"
+iso_publisher="LinkCore XYZ <https://www.linkcore.xyz>"
 iso_application="CrowOS Live Desktop"
 iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)"
 install_dir="crow"

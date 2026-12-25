@@ -10,9 +10,9 @@ strings:
   versionedName: "CrowOS 0.1"
   shortVersionedName: "CrowOS 0.1"
   bootloaderEntryName: "CrowOS"
-  productUrl: "https://github.com/"
-  supportUrl: "https://github.com/"
-  releaseNotesUrl: "https://github.com/"
+  productUrl: "https://www.linkcore.xyz"
+  supportUrl: "mailto:info@linkcore.xyz"
+  releaseNotesUrl: "https://github.com/tasmon/crowos/releases"
 
 images:
   productLogo: "logo.png"
