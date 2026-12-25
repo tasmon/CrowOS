@@ -91,6 +91,8 @@ jobs:
           shot shot-06-partition
 
           echo "--- select erase disk and go to users"
+          tab
+          sleep 1
           key 39 b9
           sleep 1
           altn
@@ -117,10 +119,12 @@ jobs:
           shot shot-10-summary
 
           echo "--- start install"
-          altn
+          alti
           sleep 3
           shot shot-11-confirm
           alti
+          sleep 2
+          enter
           sleep 5
           shot shot-12-progress-1
           sleep 60
