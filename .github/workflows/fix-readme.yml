@@ -18,19 +18,13 @@ jobs:
           set -e
           git checkout f6737dd5 -- README.md
           python3 - <<'PY'
-          p='README.md'
-          s=open(p).read()
-          s=s.replace('''![CrowOS live desktop in VirtualBox](docs/screenshots/virtualbox-desktop.png)
-
-*The CrowOS live desktop in VirtualBox (1280 x 800).*
-
-''', '')
-          s=s.replace('''![CrowOS installed desktop](docs/screenshots/installed-desktop.png)
-
-*The CrowOS desktop after a successful install.*
-
-''', '')
-          open(p,'w').write(s)
+          p = 'README.md'
+          s = open(p).read()
+          old1 = '![CrowOS live desktop in VirtualBox](docs/screenshots/virtualbox-desktop.png)\n\n*The CrowOS live desktop in VirtualBox (1280 x 800).*\n\n'
+          old2 = '![CrowOS installed desktop](docs/screenshots/installed-desktop.png)\n\n*The CrowOS desktop after a successful install.*\n\n'
+          s = s.replace(old1, '')
+          s = s.replace(old2, '')
+          open(p, 'w').write(s)
           print('done')
           PY
       - name: Commit and remove this workflow
