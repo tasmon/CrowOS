@@ -1,0 +1,48 @@
+name: Fix screenshot wording
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pillow
+        run: python3 -m pip install --quiet Pillow
+      - name: Edit the VirtualBox screenshot
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          p = 'docs/screenshots/virtualbox-desktop.png'
+          im = Image.open(p).convert('RGB')
+          draw = ImageDraw.Draw(im)
+          font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 16)
+          draw.rectangle((510, 225, 720, 248), fill=(7, 14, 26))
+          draw.text((518, 228), 'A calm, fast desktop. GNOME with Flatpak built in.', font=font, fill=(169, 185, 216))
+          draw.rectangle((195, 532, 400, 552), fill=(17, 30, 52))
+          draw.text((218, 534), '\u2022 App menu and dock', font=font, fill=(232, 239, 252))
+          draw.rectangle((193, 560, 475, 660), fill=(17, 30, 52))
+          for x, y, t in [
+              (198, 568, 'Click the crow button at the bottom'),
+              (198, 590, 'left to open the app menu. The'),
+              (198, 613, 'dock sits at the bottom center.'),
+              (197, 636, 'Press Super and type to search'),
+              (198, 659, 'apps and files.'),
+          ]:
+              draw.text((x, y), t, font=font, fill=(169, 185, 216))
+          im.save(p)
+          print('done')
+          PY
+      - name: Commit and remove this workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/workflows/fix-screenshot.yml
+          git add -A
+          git commit -m "Fix Windows wording in the VirtualBox screenshot" -m "Generated with Freebuff"
+          git push origin HEAD:main
