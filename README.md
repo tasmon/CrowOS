@@ -13,9 +13,16 @@ Windows 11 style layout. It has its own crow branding, a dark navy theme, a
 bottom centered dock, a Start style app menu, Flatpak with Flathub and a
 Calamares installer.
 
-> **Early alpha.** CrowOS has not been boot tested yet. The ISO is built
-> automatically by GitHub Actions, but no one has started it on real hardware
-> or in a virtual machine. Treat it as a test build, not a daily system.
+![CrowOS live desktop in VirtualBox](docs/screenshots/virtualbox-desktop.png)
+
+*The CrowOS live desktop in VirtualBox (1280 x 800).*
+
+> **Early alpha.** The ISO has been boot tested in QEMU (UEFI) and in
+> VirtualBox (BIOS and UEFI). The live session reaches the GNOME desktop.
+> A full install was tested in VirtualBox (BIOS): the installer finishes,
+> the installed disk boots to the login screen, and the new user reaches the
+> CrowOS desktop. UEFI install and real hardware are not tested yet. Treat
+> it as a test build, not a daily system.
 
 ## What you need
 
@@ -28,7 +35,7 @@ Calamares installer.
 ## Download the ISO
 
 1. Open the [Releases page](https://github.com/tasmon/crowos/releases).
-2. Open the latest release, **CrowOS 0.1.0 (alpha)**.
+2. Open the latest release, **CrowOS 0.1.6 (alpha)**.
 3. Download the `.iso` file and `SHA256SUMS` from the Assets list.
 4. Check the download (Linux or macOS):
 
@@ -77,7 +84,7 @@ qemu-img create -f qcow2 crowos-disk.qcow2 32G
 qemu-system-x86_64 \
   -enable-kvm -cpu host -m 4096 -smp 2 \
   -bios /usr/share/edk2/x64/OVMF_CODE.4m.fd \
-  -drive file=crowos-0.1.0-x86_64.iso,media=cdrom,readonly=on \
+  -drive file=crowos-2026.12.25-x86_64.iso,media=cdrom,readonly=on \
   -drive file=crowos-disk.qcow2,if=virtio,format=qcow2 \
   -device virtio-vga-gl -display gtk,gl=on \
   -netdev user,id=n0 -device virtio-net-pci,netdev=n0
@@ -88,7 +95,7 @@ OVMF firmware file is `/usr/share/OVMF/OVMF_CODE.fd` or
 `/usr/share/ovmf/x64/OVMF_CODE.fd`. Without KVM, remove `-enable-kvm -cpu host`.
 
 The live session logs in as the user `live` and opens GNOME. To test the BIOS
-boot path, use `-cdrom crowos-0.1.0-x86_64.iso -boot d -vga virtio` and drop
+boot path, use `-cdrom crowos-2026.12.25-x86_64.iso -boot d -vga virtio` and drop
 the `-bios` line.
 
 ## Install CrowOS
@@ -130,10 +137,12 @@ flatpak install flathub <app-id>
 
 ## Known limits
 
-- **Installer is untested.** Calamares is configured but has not completed a
-  real install yet. Disk, bootloader and user steps may need fixes.
-- **No boot test.** Plymouth, GDM login, the GNOME Shell theme and the
-  extensions have not been seen running. The live auto-login may fail.
+- **Installer.** The Calamares installer was tested in VirtualBox (BIOS,
+  Erase disk) only. UEFI install, custom partitioning and install on real
+  hardware are not tested.
+- **Tested virtual machines.** QEMU (UEFI) and VirtualBox (BIOS and UEFI)
+  reach the live GNOME desktop. Other virtual machines and real hardware are
+  not tested.
 - **Alpha software.** Expect bugs. Do not use it for important data yet.
 - **Style scope.** Files, Settings and Software use libadwaita and follow
   dark/light mode and accent color, but not the CrowOS GTK stylesheet.
@@ -170,7 +179,7 @@ sudo mkarchiso -v -w work -o out iso
 ```
 
 To build in CI, push to `main` or run **Build CrowOS ISO** in the Actions tab.
-Pushing a tag like `v0.1.0` or publishing a release also runs the release job
+Pushing a tag like `v0.1.6` or publishing a release also runs the release job
 that attaches the ISO and `SHA256SUMS` to the GitHub release.
 
 ## Project layout
@@ -214,8 +223,10 @@ bootloader and Plymouth files, Calamares config and branding files, and
 staged assets after `render-assets.py`, `stage-profile.sh` and
 `fetch-extensions.sh`.
 
-The checks cannot prove that the ISO builds or boots. A real `mkarchiso` run
-and a QEMU boot are still needed. See **Known limits** above.
+The checks cannot prove that the ISO builds or boots. The GitHub Actions
+build runs `mkarchiso`, and live boot and install tests in QEMU and
+VirtualBox were run with temporary scripts, not on every change. See
+**Known limits** above.
 
 ## Developer and license
 
