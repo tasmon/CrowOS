@@ -1,0 +1,42 @@
+name: Restore truncated files
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore full files from the previous commit and remove Windows wording
+        run: |
+          set -euo pipefail
+          git checkout 4c70b94d -- \
+            theme/CrowOS/gnome-shell/gnome-shell.css \
+            iso/airootfs/usr/share/themes/CrowOS/gnome-shell/gnome-shell.css \
+            branding/wallpaper/crowos-wallpaper-dark.svg \
+            CONTRIBUTING.md
+          sed -i 's/and applies CrowOS colors and Windows 11 style geometry on top\./and applies CrowOS colors and CrowOS geometry on top./' \
+            theme/CrowOS/gnome-shell/gnome-shell.css \
+            iso/airootfs/usr/share/themes/CrowOS/gnome-shell/gnome-shell.css
+          sed -i 's/<!-- Windows 11 style folded bloom, original artwork -->/<!-- folded bloom, original artwork -->/' \
+            branding/wallpaper/crowos-wallpaper-dark.svg
+          sed -i 's/<!-- soft win11 style ribbons -->/<!-- soft ribbons -->/' \
+            branding/wallpaper/crowos-wallpaper-dark.svg
+          sed -i 's/GNOME 51 desktop, a Windows 11 style layout, original crow branding, Flatpak/GNOME 51 desktop, original crow branding, Flatpak/' \
+            CONTRIBUTING.md
+          rm -f docs/screenshots/make_mockups.py
+      - name: Commit and remove this workflow
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f .github/workflows/restore.yml
+          git add -A
+          git commit -m "Restore files truncated by the README commit" -m "Generated with Freebuff"
+          git push origin HEAD:main
