@@ -1,4 +1,100 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050a14"/>
+      <stop offset="0.45" stop-color="#0a1426"/>
+      <stop offset="1" stop-color="#122448"/>
+    </linearGradient>
+    <radialGradient id="glowBlue" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.75"/>
+      <stop offset="0.55" stop-color="#2563eb" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCyan" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f5b84a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#f5b84a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bloomA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7db4ff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#1d4ed8" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="bloomB" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a5d8ff" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="bloomC" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#1e3a8a" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="crowDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f6ff"/>
+      <stop offset="0.5" stop-color="#cfe0ff"/>
+      <stop offset="1" stop-color="#7ea4e8"/>
+    </linearGradient>
+    <linearGradient id="wingDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <filter id="blurL" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="90"/>
+    </filter>
+    <filter id="blurM" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="blurS" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.05"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bgDark)"/>
+
+  <!-- ambient blooms -->
+  <circle cx="1460" cy="330" r="620" fill="url(#glowBlue)"/>
+  <circle cx="220" cy="930" r="560" fill="url(#glowCyan)"/>
+  <circle cx="1700" cy="920" r="330" fill="url(#glowGold)"/>
+  <circle cx="880" cy="140" r="380" fill="url(#glowBlue)" opacity="0.35"/>
+
   <!-- folded bloom, original artwork -->
+  <g transform="translate(980 120)" opacity="0.92">
+    <g filter="url(#blurM)">
+      <path d="M420 70 C620 30 820 150 850 340 C880 520 730 700 530 730 C360 755 210 630 190 460 C170 290 270 100 420 70 Z" fill="url(#bloomA)" opacity="0.55"/>
+      <path d="M500 160 C650 150 760 260 760 400 C760 540 640 640 500 620 C390 604 320 500 340 390 C360 280 400 170 500 160 Z" fill="url(#bloomB)" opacity="0.50"/>
+      <path d="M560 250 C650 270 690 360 660 450 C630 540 530 560 470 510 C410 460 420 370 470 310 C500 275 525 245 560 250 Z" fill="url(#bloomC)" opacity="0.55"/>
+    </g>
+    <g filter="url(#blurS)" fill="none" stroke-linecap="round">
+      <path d="M200 430 C300 300 470 210 650 210" stroke="#93c5fd" stroke-opacity="0.55" stroke-width="10"/>
+      <path d="M280 600 C420 650 600 600 700 480" stroke="#60a5fa" stroke-opacity="0.40" stroke-width="8"/>
+    </g>
+  </g>
+
+  <!-- Crow, large and calm, on the right -->
+  <g transform="translate(1020 240) scale(1.42)" filter="url(#blurL)" opacity="0.60">
+    <path d="M150 386 C164 300 204 236 268 204 C286 168 322 146 362 152 L458 178 L388 212 C382 240 362 264 336 280 C362 304 380 338 388 386 C342 364 304 352 276 350 C246 382 206 398 168 398 C160 398 154 392 150 386 Z" fill="#3b82f6"/>
+  </g>
+  <g transform="translate(1020 240) scale(1.42)">
+    <path d="M150 386 C164 300 204 236 268 204 C286 168 322 146 362 152 L458 178 L388 212 C382 240 362 264 336 280 C362 304 380 338 388 386 C342 364 304 352 276 350 C246 382 206 398 168 398 C160 398 154 392 150 386 Z" fill="url(#crowDark)"/>
+    <path d="M214 322 C252 268 318 244 372 242 C342 276 322 308 316 350 C282 330 248 322 214 322 Z" fill="url(#wingDark)" opacity="0.95"/>
+    <path d="M250 300 C284 268 326 252 362 250 C342 272 326 296 316 322 C294 310 272 304 250 300 Z" fill="#e8f1ff" opacity="0.35"/>
+    <circle cx="352" cy="186" r="9" fill="#f5b84a"/>
+    <circle cx="355" cy="183" r="3.2" fill="#0a1120"/>
+  </g>
+
   <!-- soft ribbons -->
+  <g filter="url(#blurM)" opacity="0.30" fill="none" stroke-linecap="round">
+    <path d="M-60 760 C300 640 560 880 980 760 C1320 660 1560 520 1960 620" stroke="#60a5fa" stroke-width="26"/>
+    <path d="M-80 900 C320 800 640 980 1080 880 C1440 800 1680 700 1980 760" stroke="#38bdf8" stroke-width="14" opacity="0.6"/>
+  </g>
+
+  <rect width="1920" height="1080" filter="url(#grain)" opacity="0.55"/>
+  <rect width="1920" height="1080" fill="none" stroke="#0b1220" stroke-opacity="0.4" stroke-width="2"/>
 </svg>
