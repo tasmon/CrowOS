@@ -5,6 +5,9 @@ Windows 11 style layout. It has its own crow branding, a dark navy theme, a
 bottom centered dock, a Start style app menu, Flatpak with Flathub and a
 Calamares installer.
 
+CrowOS is developed by **LinkCore XYZ**. Website: <https://www.linkcore.xyz>.
+Email: <info@linkcore.xyz>.
+
 > **Early alpha.** CrowOS has not been boot tested yet. The ISO is built
 > automatically by GitHub Actions, but no one has started it on real hardware
 > or in a virtual machine. Treat it as a test build, not a daily system.
@@ -211,7 +214,12 @@ staged assets after `render-assets.py`, `stage-profile.sh` and
 The checks cannot prove that the ISO builds or boots. A real `mkarchiso` run
 and a QEMU boot are still needed. See **Known limits** above.
 
-## Contributing and license
+## Developer and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). CrowOS is free software; see
+CrowOS is developed by **LinkCore XYZ**.
+
+- Website: <https://www.linkcore.xyz>
+- Email: <info@linkcore.xyz>
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). CrowOS is licensed under GPL-3.0; see
 [LICENSE](LICENSE). Third-party extensions keep their own licenses.
