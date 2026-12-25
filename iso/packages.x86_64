@@ -24,6 +24,7 @@ ntfs-3g
 parted
 gpart
 squashfs-tools
+rsync
 arch-install-scripts
 plymouth
 

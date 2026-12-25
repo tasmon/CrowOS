@@ -43,6 +43,7 @@ install -d \
     "$AI/usr/share/icons/hicolor/256x256/apps" \
     "$AI/etc/calamares/branding/crowos" \
     "$PROFILE/grub/themes/crowos" \
+    "$PROFILE/grub/fonts" \
     "$PROFILE/syslinux"
 
 # --- Desktop theme ----------------------------------------------------------
@@ -88,6 +89,14 @@ cp "$BRAND/wallpaper/crowos-wallpaper-dark.png" \
 cp "$BRAND/grub/theme.txt" "$PROFILE/grub/themes/crowos/theme.txt"
 cp "$BRAND/grub/background.png" "$PROFILE/grub/themes/crowos/background.png"
 cp "$BRAND/grub/pixmaps/"*.png "$PROFILE/grub/themes/crowos/"
+
+# --- GRUB font (needed by grub.cfg loadfont for the graphical theme) --------
+grub_font="/usr/share/grub/unicode.pf2"
+if [[ ! -f "$grub_font" ]]; then
+    echo "error: missing $grub_font (install the grub package)" >&2
+    exit 1
+fi
+cp "$grub_font" "$PROFILE/grub/fonts/unicode.pf2"
 
 # --- Syslinux splash --------------------------------------------------------
 cp "$BRAND/syslinux/splash.png" "$PROFILE/syslinux/splash.png"

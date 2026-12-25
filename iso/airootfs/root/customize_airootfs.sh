@@ -4,7 +4,28 @@ set -euo pipefail
 
 echo "[CrowOS] Configuring the live image..."
 
+# --- Machine ID and timezone -------------------------------------------------
+# With an empty machine-id or no /etc/localtime, systemd-firstboot stops the
+# live boot on a text prompt instead of starting the desktop.
+rm -f /etc/machine-id
+systemd-machine-id-setup
+ln -sf /usr/share/zoneinfo/UTC /etc/localtime
+
 # --- Locales ---------------------------------------------------------------
+# Build the locale list from glibc's SUPPORTED file, with en_US.UTF-8 enabled.
+# The installer can then enable any locale the user picks.
+if [[ -f /usr/share/i18n/SUPPORTED ]]; then
+    {
+        echo "# CrowOS locale list (generated from glibc SUPPORTED)"
+        while read -r locale charset; do
+            if [[ "$locale" == "en_US.UTF-8" ]]; then
+                printf '%s %s\n' "$locale" "$charset"
+            else
+                printf '#%s %s\n' "$locale" "$charset"
+            fi
+        done < /usr/share/i18n/SUPPORTED
+    } > /etc/locale.gen
+fi
 locale-gen
 
 # --- Live user: passwordless sudo, desktop groups ---------------------------
@@ -33,8 +54,6 @@ for schema_dir in /usr/share/gnome-shell/extensions/*/schemas; do
 done
 
 # --- Flatpak: add Flathub as a system remote --------------------------------
-# The remote file is also shipped in /etc/flatpak/remotes.d so that offline
-# builds still get Flathub on first use.
 flatpak remote-add --system --if-not-exists flathub \
     https://dl.flathub.org/repo/flathub.flatpakrepo || \
     echo "[CrowOS] Flathub will be added from /etc/flatpak/remotes.d on first use"

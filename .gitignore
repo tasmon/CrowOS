@@ -24,6 +24,7 @@
 /iso/airootfs/usr/share/icons/hicolor/256x256/apps/crowos-logo.png
 /iso/airootfs/etc/calamares/branding/crowos/*.png
 /iso/grub/themes/
+/iso/grub/fonts/
 /iso/syslinux/splash.png
 /iso/airootfs/usr/share/gnome-shell/extensions/
 

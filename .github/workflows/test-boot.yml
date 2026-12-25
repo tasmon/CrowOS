@@ -132,7 +132,7 @@ jobs:
             serial.log
             qemu.log
             shot-*.png
-          if-no-files-found: warning
+          if-no-files-found: warn
           retention-days: 7
 
   virtualbox:
@@ -190,5 +190,5 @@ jobs:
           path: |
             shot-*.png
             VBox.log
-          if-no-files-found: warning
+          if-no-files-found: warn
           retention-days: 7
