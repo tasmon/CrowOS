@@ -25,17 +25,34 @@ jobs:
           sudo modprobe vboxdrv || true
           VBoxManage --version
 
-      - name: Download ISO and add serial console logging
+      - name: Download ISO and prepare test ISO
         env:
           ISO_URL: ${{ inputs.iso_url }}
         run: |
           set -euo pipefail
+          sudo apt-get install -y -qq squashfs-tools
           cd "$RUNNER_TEMP"
           curl -fsSL -o crowos.iso "$ISO_URL"
-          xorriso -osirrox on -indev crowos.iso -extract /boot/syslinux/archiso_sys-linux.cfg syslinux.cfg 2>/dev/null
+          xorriso -osirrox on -indev crowos.iso \
+            -extract /boot/syslinux/archiso_sys-linux.cfg syslinux.cfg \
+            -extract /crow/x86_64/airootfs.sfs airootfs.sfs 2>/dev/null
           sed -i 's/quiet splash/quiet splash console=ttyS0 loglevel=7 systemd.journald.forward_to_console=1/g' syslinux.cfg
-          xorriso -indev crowos.iso -outdev test.iso -boot_image any replay \
-            -map syslinux.cfg /boot/syslinux/archiso_sys-linux.cfg >xorriso.log 2>&1 || cp crowos.iso test.iso
+          sudo unsquashfs -d sfs airootfs.sfs >/dev/null
+          if grep -q '^initialPartitioningChoice:' sfs/etc/calamares/modules/partition.conf; then
+            sudo sed -i 's/^initialPartitioningChoice:.*/initialPartitioningChoice: erase/' sfs/etc/calamares/modules/partition.conf
+          else
+            echo 'initialPartitioningChoice: erase' | sudo tee -a sfs/etc/calamares/modules/partition.conf >/dev/null
+          fi
+          sudo mksquashfs sfs airootfs-new.sfs -comp zstd -noappend -quiet
+          if xorriso -indev crowos.iso -outdev test.iso -boot_image any replay \
+              -map syslinux.cfg /boot/syslinux/archiso_sys-linux.cfg \
+              -map airootfs-new.sfs /crow/x86_64/airootfs.sfs >xorriso.log 2>&1; then
+            echo "test.iso remastered"
+          else
+            echo "remaster failed"
+            cat xorriso.log || true
+            cp crowos.iso test.iso
+          fi
 
       - name: Boot live VM, run the installer and boot the installed disk
         run: |
@@ -90,11 +107,7 @@ jobs:
           sleep 6
           shot shot-06-partition
 
-          echo "--- select erase disk and go to users"
-          tab
-          sleep 1
-          key 39 b9
-          sleep 1
+          echo "--- partition -> users"
           altn
           sleep 6
           shot shot-07-users
