@@ -42,12 +42,12 @@ jobs:
           set -u
           cd "$RUNNER_TEMP"
           V="VBoxManage"
-          shot() { $V controlvm crowos screenshotpng "$1" 2>/dev/null || echo "shot $1 failed"; }
+          shot() { $V controlvm crowos screenshotpng "$1.png" 2>/dev/null || echo "shot $1 failed"; }
           key() { $V controlvm crowos keyboardputscancode "$@" 2>/dev/null || true; }
           typ() { $V controlvm crowos keyboardputstring "$1" 2>/dev/null || true; }
           enter() { key 1c 9c; }
           tab() { key 0f 8f; }
-          rm -f vbox-serial.log shot-*.png
+          rm -f vbox-serial.log shot-*.png install-serial.log
           mkdir -p vm
           $V createvm --name crowos --ostype ArchLinux_64 --register --basefolder "$RUNNER_TEMP/vm"
           $V modifyvm crowos --memory 4096 --cpus 2 --vram 128 --graphicscontroller vmsvga \
@@ -130,6 +130,7 @@ jobs:
 
           echo "--- serial tail before poweroff"
           sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' vbox-serial.log | tail -n 40 || true
+          cp vbox-serial.log install-serial.log 2>/dev/null || true
 
           $V controlvm crowos poweroff 2>/dev/null || $V controlvm crowos acpipowerbutton 2>/dev/null || true
           sleep 5
@@ -153,10 +154,10 @@ jobs:
           shot shot-24-installed-desktop2
           $V controlvm crowos poweroff 2>/dev/null || true
 
-          ls -la shot-*.png vbox-serial.log 2>/dev/null || true
+          ls -la shot-*.png vbox-serial.log install-serial.log 2>/dev/null || true
           echo "===== install errors in serial log ====="
-          sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' vbox-serial.log | grep -iE 'calamares|unpackfs|bootloader|grub|error|failed' | tail -n 120 || true
-          cp -v shot-*.png vbox-serial.log "$GITHUB_WORKSPACE/" 2>/dev/null || true
+          sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' install-serial.log | grep -iE 'calamares|unpackfs|bootloader|grub|error|failed' | tail -n 120 || true
+          cp -v shot-*.png vbox-serial.log install-serial.log "$GITHUB_WORKSPACE/" 2>/dev/null || true
 
       - name: Upload artifacts
         if: always()
@@ -166,5 +167,6 @@ jobs:
           path: |
             shot-*.png
             vbox-serial.log
+            install-serial.log
           if-no-files-found: warn
           retention-days: 7
