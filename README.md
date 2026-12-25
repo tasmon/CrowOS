@@ -1,12 +1,17 @@
 # CrowOS
 
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/tasmon/crowos?label=release&color=4f8cff)](https://github.com/tasmon/crowos/releases/latest)
+[![Build status](https://img.shields.io/github/actions/workflow/status/tasmon/crowos/build.yml?label=build)](https://github.com/tasmon/crowos/actions/workflows/build.yml)
+[![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#known-limits)
+[![Base: Arch Linux](https://img.shields.io/badge/base-Arch%20Linux-1793d1?logo=archlinux&logoColor=white)](https://archlinux.org)
+[![Desktop: GNOME 51](https://img.shields.io/badge/desktop-GNOME%2051-4a86cf?logo=gnome&logoColor=white)](https://www.gnome.org)
+[![Platform: x86_64](https://img.shields.io/badge/platform-x86__64-5b6cff.svg)](#what-you-need)
+
 CrowOS is an Arch Linux based desktop operating system with GNOME 51 and a
 Windows 11 style layout. It has its own crow branding, a dark navy theme, a
 bottom centered dock, a Start style app menu, Flatpak with Flathub and a
 Calamares installer.
-
-CrowOS is developed by **LinkCore XYZ**. Website: <https://www.linkcore.xyz>.
-Email: <info@linkcore.xyz>.
 
 > **Early alpha.** CrowOS has not been boot tested yet. The ISO is built
 > automatically by GitHub Actions, but no one has started it on real hardware
@@ -125,8 +130,6 @@ flatpak install flathub <app-id>
 
 ## Known limits
 
-- **No screenshots yet.** Screenshots need a booted ISO. The README plan
-  lists the files to add under `docs/screenshots/`.
 - **Installer is untested.** Calamares is configured but has not completed a
   real install yet. Disk, bootloader and user steps may need fixes.
 - **No boot test.** Plymouth, GDM login, the GNOME Shell theme and the
