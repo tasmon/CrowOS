@@ -1,33 +1,37 @@
 ---
 # CrowOS Calamares branding
-componentName: "crowos"
+componentName: crowos
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1000px,680px
+windowPlacement: center
+sidebar: widget
+navigation: widget
 
 strings:
   productName: "CrowOS"
   shortProductName: "CrowOS"
-  version: "0.1"
-  shortVersion: "0.1"
-  versionedName: "CrowOS 0.1"
-  shortVersionedName: "CrowOS 0.1"
+  version: "0.1.4"
+  shortVersion: "0.1.4"
+  versionedName: "CrowOS 0.1.4"
+  shortVersionedName: "CrowOS 0.1.4"
   bootloaderEntryName: "CrowOS"
   productUrl: "https://www.linkcore.xyz"
   supportUrl: "mailto:info@linkcore.xyz"
   releaseNotesUrl: "https://github.com/tasmon/crowos/releases"
 
 images:
-  productLogo: "logo.png"
   productIcon: "logo.png"
-  welcomeImage: "welcome.png"
-  sidebarBackground: "wallpaper.png"
+  productLogo: "logo.png"
+  productWelcome: "welcome.png"
 
 style:
-  sidebarBackground: "wallpaper.png"
-  sidebarText: "#ffffff"
-  sidebarTextSelect: "#4f8cff"
+  SidebarBackground: "#050a14"
+  SidebarText: "#ffffff"
+  SidebarTextCurrent: "#4f8cff"
+  SidebarBackgroundCurrent: "#12203a"
 
 stylesheet: "style.qss"
-
-window:
-  placement: "center"
-  width: 1000
-  height: 680
+slideshow: "show.qml"
+slideshowAPI: 2

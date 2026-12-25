@@ -47,7 +47,7 @@ jobs:
           typ() { $V controlvm crowos keyboardputstring "$1" 2>/dev/null || true; }
           enter() { key 1c 9c; }
           tab() { key 0f 8f; }
-          rm -f vbox-serial.log shot-*.png install-serial.log
+          rm -f vbox-serial.log shot-*.png
           mkdir -p vm
           $V createvm --name crowos --ostype ArchLinux_64 --register --basefolder "$RUNNER_TEMP/vm"
           $V modifyvm crowos --memory 4096 --cpus 2 --vram 128 --graphicscontroller vmsvga \
@@ -60,7 +60,9 @@ jobs:
           $V startvm crowos --type headless || exit 1
 
           echo "--- waiting for live desktop"
-          sleep 105
+          sleep 165
+          key 01 81
+          sleep 3
           shot shot-01-desktop
 
           echo "--- open installer with Alt+F2"
@@ -70,7 +72,7 @@ jobs:
           typ "/usr/local/bin/crowos-installer"
           sleep 1
           enter
-          sleep 15
+          sleep 20
           shot shot-03-welcome
 
           echo "--- welcome -> locale"
@@ -136,6 +138,7 @@ jobs:
           sleep 5
 
           echo "--- boot installed disk (remove ISO)"
+          $V storageattach crowos --storagectl SATA --port 0 --device 0 --type hdd --medium emptydrive || true
           $V storageattach crowos --storagectl SATA --port 0 --device 0 --type dvddrive --medium emptydrive || true
           $V startvm crowos --type headless || exit 1
           sleep 25
