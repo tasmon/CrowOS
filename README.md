@@ -8,14 +8,25 @@
 [![Desktop: GNOME 51](https://img.shields.io/badge/desktop-GNOME%2051-4a86cf?logo=gnome&logoColor=white)](https://www.gnome.org)
 [![Platform: x86_64](https://img.shields.io/badge/platform-x86__64-5b6cff.svg)](#what-you-need)
 
-CrowOS is an Arch Linux based desktop operating system with GNOME 51 and a
-Windows 11 style layout. It has its own crow branding, a dark navy theme, a
-bottom centered dock, a Start style app menu, Flatpak with Flathub and a
-Calamares installer.
+CrowOS is an Arch Linux based desktop operating system with GNOME 51. It has
+its own crow branding, a dark navy theme, a bottom centered dock, an app menu,
+Flatpak with Flathub and a Calamares installer.
 
 ![CrowOS live desktop in VirtualBox](docs/screenshots/virtualbox-desktop.png)
 
 *The CrowOS live desktop in VirtualBox (1280 x 800).*
+
+![CrowOS welcome window](docs/screenshots/welcome.png)
+
+*The welcome window that opens on first login.*
+
+![CrowOS installer finished](docs/screenshots/installer-finish.png)
+
+*The installer at the finish step.*
+
+![CrowOS installed desktop](docs/screenshots/installed-desktop.png)
+
+*The CrowOS desktop after a successful install.*
 
 > **Early alpha.** The ISO has been boot tested in QEMU (UEFI) and in
 > VirtualBox (BIOS and UEFI). The live session reaches the GNOME desktop.
@@ -87,7 +98,7 @@ qemu-system-x86_64 \
   -drive file=crowos-2026.12.25-x86_64.iso,media=cdrom,readonly=on \
   -drive file=crowos-disk.qcow2,if=virtio,format=qcow2 \
   -device virtio-vga-gl -display gtk,gl=on \
-  -netdev user,id=n0 -device virtio-net-pci,netdev=n0
+  -netdev user=id=n0 -device virtio-net-pci,netdev=n0
 ```
 
 Change the ISO name to match the file you downloaded. On some systems the
@@ -118,7 +129,7 @@ the live auto-login.
 ## First boot
 
 - **Dark theme by default.** CrowOS starts in dark mode with a navy wallpaper,
-  a bottom centered dock and a Start style button at the bottom left.
+  a bottom centered dock and an app menu button at the bottom left.
 - **Welcome window.** A browser page, **Welcome to CrowOS**, opens on first
   login. Open it again from the app menu or the desktop entry.
 - **Install apps.** Open **Software** and search for apps. Flathub is already
