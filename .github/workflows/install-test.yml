@@ -88,7 +88,7 @@ jobs:
           key 38 3c bc b8
           sleep 3
           shot shot-02-run-dialog
-          typ "/usr/local/bin/crowos-installer"
+          typ "/usr/local/bin/crowos-installer -d"
           sleep 1
           enter
           sleep 20
