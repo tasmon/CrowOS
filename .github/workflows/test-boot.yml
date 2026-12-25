@@ -44,7 +44,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          xorriso -osirrox on -indev crowos.iso -extract /boot/grub/grub.cfg grub.cfg 2>/dev/null || cp grub.cfg grub.cfg.orig
+          xorriso -osirrox on -indev crowos.iso -extract /boot/grub/grub.cfg grub.cfg 2>/dev/null || true
           sed -i 's/quiet splash/quiet splash console=ttyS0 loglevel=7/g' grub.cfg
           if xorriso -indev crowos.iso -outdev test.iso -boot_image any replay \
               -map grub.cfg /boot/grub/grub.cfg >xorriso.log 2>&1; then
@@ -144,8 +144,8 @@ jobs:
       - name: Install VirtualBox
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq virtualbox linux-headers-$(uname -r) || \
-            sudo apt-get install -y -qq virtualbox
+          sudo apt-get install -y -qq virtualbox xorriso python3-pil linux-headers-$(uname -r) || \
+            sudo apt-get install -y -qq virtualbox xorriso python3-pil
           sudo rmmod kvm_intel kvm 2>/dev/null || true
           sudo modprobe vboxdrv || true
           lsmod | grep -i vbox || true
@@ -160,27 +160,56 @@ jobs:
           curl -fsSL -o "$RUNNER_TEMP/crowos.iso" "$ISO_URL"
           ls -lh "$RUNNER_TEMP/crowos.iso"
 
+      - name: Prepare ISO copy with serial console logging
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          xorriso -osirrox on -indev crowos.iso -extract /boot/grub/grub.cfg grub.cfg 2>/dev/null || true
+          sed -i 's/quiet splash/quiet splash console=ttyS0 loglevel=7/g' grub.cfg
+          if xorriso -indev crowos.iso -outdev test.iso -boot_image any replay \
+              -map grub.cfg /boot/grub/grub.cfg >xorriso.log 2>&1; then
+            echo "test.iso remastered with serial console"
+          else
+            echo "remaster failed, using original ISO"
+            cat xorriso.log || true
+            cp crowos.iso test.iso
+          fi
+
       - name: Boot VM and capture VirtualBox screenshots
         run: |
           set -u
           cd "$RUNNER_TEMP"
           VBoxManage --version || exit 1
+          rm -f vbox-serial.log shot-*.png
           mkdir -p "$RUNNER_TEMP/vm"
           VBoxManage createvm --name crowos --ostype ArchLinux_64 --register --basefolder "$RUNNER_TEMP/vm"
           VBoxManage modifyvm crowos --memory 4096 --cpus 2 --vram 128 --graphicscontroller vmsvga --nic1 nat --audio-enabled off --ioapic on
+          VBoxManage modifyvm crowos --uart1 0x3F8 4 --uartmode1 file "$RUNNER_TEMP/vbox-serial.log"
           VBoxManage createmedium disk --filename "$RUNNER_TEMP/vm/crowos-disk.vdi" --size 32768
           VBoxManage storagectl crowos --name SATA --add sata --controller IntelAhci
-          VBoxManage storageattach crowos --storagectl SATA --port 0 --device 0 --type dvddrive --medium "$RUNNER_TEMP/crowos.iso"
+          VBoxManage storageattach crowos --storagectl SATA --port 0 --device 0 --type dvddrive --medium "$RUNNER_TEMP/test.iso"
           VBoxManage storageattach crowos --storagectl SATA --port 1 --device 0 --type hdd --medium "$RUNNER_TEMP/vm/crowos-disk.vdi"
           VBoxManage startvm crowos --type headless || exit 1
-          for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+          for i in 1 2 3 4 5 6; do
             sleep 30
             VBoxManage controlvm crowos screenshotpng "shot-${i}.png" 2>/dev/null || echo "screenshot $i failed"
           done
+          echo "--- pressing Enter at the GDM login screen"
+          VBoxManage controlvm crowos keyboardputscancode 1c 9c || true
+          sleep 20
+          VBoxManage controlvm crowos screenshotpng "shot-enter1.png" 2>/dev/null || true
+          sleep 25
+          VBoxManage controlvm crowos screenshotpng "shot-enter2.png" 2>/dev/null || true
+          sleep 30
+          VBoxManage controlvm crowos screenshotpng "shot-enter3.png" 2>/dev/null || true
           VBoxManage showvminfo crowos --machinereadable | grep -E 'VMState|Graphics' || true
           VBoxManage controlvm crowos poweroff 2>/dev/null || true
           ls -la shot-*.png 2>/dev/null || true
-          cp -v shot-*.png "$GITHUB_WORKSPACE/" 2>/dev/null || true
+          echo "===== vbox serial tail ====="
+          tail -n 120 vbox-serial.log 2>/dev/null || true
+          echo "===== vbox serial errors ====="
+          grep -inE 'error|fail|denied|panic|segfault|gdm|gnome-shell' vbox-serial.log 2>/dev/null | tail -n 80 || true
+          cp -v shot-*.png vbox-serial.log "$GITHUB_WORKSPACE/" 2>/dev/null || true
 
       - name: Upload VirtualBox artifacts
         if: always()
@@ -189,6 +218,6 @@ jobs:
           name: boot-test-virtualbox
           path: |
             shot-*.png
-            VBox.log
+            vbox-serial.log
           if-no-files-found: warn
           retention-days: 7

@@ -3,12 +3,6 @@
 title-text: ""
 desktop-image: "background.png"
 desktop-color: "#050a14"
-terminal-box: "terminal_*.png"
-terminal-border: 1
-terminal-left: 5%
-terminal-top: 5%
-terminal-width: 90%
-terminal-height: 85%
 
 + label {
   id = "__title__"
