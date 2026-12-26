@@ -1,0 +1,71 @@
+name: Apply login fix
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fix and commit
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+
+          def sub(path, old, new):
+              p = Path(path)
+              t = p.read_text(encoding="utf-8")
+              assert old in t, (path, old[:40])
+              p.write_text(t.replace(old, new), encoding="utf-8")
+
+          sub("README.md", "CrowOS 0.1.6 (alpha)", "CrowOS 0.1.7 (alpha)")
+          sub("README.md", "`v0.1.6`", "`v0.1.7`")
+          sub(
+              "README.md",
+              "- **Boot and login:** GRUB (UEFI) and Syslinux (BIOS) menus, kernel parameters\n  `quiet splash`, Plymouth theme, GDM auto-login for `live` with CrowOS\n  background and logo.",
+              "- **Boot and login:** GRUB (UEFI) and Syslinux (BIOS) menus, kernel parameters\n  `quiet splash`, Plymouth theme, GDM auto-login for `live`, and a small\n  CrowOS logo on the login screen.",
+          )
+          sub("iso/airootfs/etc/calamares/branding/crowos/branding.desc", "0.1.6", "0.1.7")
+          sub("iso/airootfs/etc/os-release", 'PRETTY_NAME="CrowOS 0.1"', 'PRETTY_NAME="CrowOS 0.1.7"')
+          sub("iso/airootfs/usr/share/crowos/welcome/index.html", "CrowOS 0.1 &middot;", "CrowOS 0.1.7 &middot;")
+          sub(
+              "iso/airootfs/etc/dconf/db/local.d/00-crowos",
+              "[org/gnome/login-screen]\nlogo='/usr/share/pixmaps/crowos-logo.png'\nlogo-text='CrowOS'\ndisable-user-list=false",
+              "[org/gnome/login-screen]\n# GNOME 51 shows the greeter logo at its own size at the bottom of the login\n# screen. Use the small icon so it stays compact and clear of the user list.\nlogo='/usr/share/pixmaps/crowos-logo-64.png'\ndisable-user-list=false",
+          )
+          sub(
+              "scripts/stage-profile.sh",
+              'cp "$BRAND/logo/crowos-logo-256.png" \\\n    "$AI/usr/share/pixmaps/crowos-logo.png"',
+              'cp "$BRAND/logo/crowos-logo-256.png" \\\n    "$AI/usr/share/pixmaps/crowos-logo.png"\n# GNOME 51 draws the greeter logo at its natural size, so use the 64 px icon.\ncp "$BRAND/logo/crowos-logo-64.png" \\\n    "$AI/usr/share/pixmaps/crowos-logo-64.png"',
+          )
+          sub(
+              "scripts/verify.py",
+              '        "iso/airootfs/usr/share/pixmaps/crowos-logo.png",',
+              '        "iso/airootfs/usr/share/pixmaps/crowos-logo.png",\n        "iso/airootfs/usr/share/pixmaps/crowos-logo-64.png",',
+          )
+          os.remove("iso/airootfs/etc/motd")
+          os.remove(".github/workflows/apply-fix.yml")
+          PY
+          git config user.name "CrowOS Builder"
+          git config user.email "crowos@localhost"
+          git add -A
+          git commit -F - <<'MSG'
+          Fix login screen logo and remove the motd banner
+
+          GNOME 51 shows the greeter logo at its own size and shows PAM
+          session output as a banner. The 256 px logo was huge and the
+          motd text overlapped it. Use the 64 px icon for the login
+          screen, remove /etc/motd so the login screen stays clean, and
+          bump CrowOS to 0.1.7.
+
+          🤖 Generated with Freebuff
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          MSG
+          git push origin HEAD:main
