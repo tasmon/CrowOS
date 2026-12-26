@@ -30,21 +30,13 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          p='README.md'
-          s=open(p).read()
-          block='''![CrowOS live desktop in VirtualBox](docs/screenshots/virtualbox-desktop.png)
-
-*The CrowOS live desktop in VirtualBox (1280 x 800).*
-
-![CrowOS installed desktop](docs/screenshots/installed-desktop.png)
-
-*The CrowOS desktop after a successful install.*
-
-'''
-          marker='![CrowOS installer finished](docs/screenshots/installer-finish.png)\n\n*The installer at the finish step.*\n\n'
+          p = 'README.md'
+          s = open(p).read()
+          block = "![CrowOS live desktop in VirtualBox](docs/screenshots/virtualbox-desktop.png)\n\n*The CrowOS live desktop in VirtualBox (1280 x 800).*\n\n![CrowOS installed desktop](docs/screenshots/installed-desktop.png)\n\n*The CrowOS desktop after a successful install.*\n\n"
+          marker = "![CrowOS installer finished](docs/screenshots/installer-finish.png)\n\n*The installer at the finish step.*\n\n"
           if 'virtualbox-desktop.png' not in s:
-              s=s.replace(marker, marker+block, 1)
-          open(p,'w').write(s)
+              s = s.replace(marker, marker + block, 1)
+          open(p, 'w').write(s)
           print('README updated')
           PY
           git config user.name "github-actions[bot]"
