@@ -1,0 +1,193 @@
+name: VirtualBox install test
+
+on:
+  workflow_dispatch:
+    inputs:
+      iso_url:
+        required: true
+        default: https://github.com/tasmon/crowos/releases/download/v0.1.6/crowos-2026.12.26-x86_64.iso
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: Install CrowOS in VirtualBox and boot the installed disk
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Install VirtualBox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq virtualbox xorriso python3-pil linux-headers-$(uname -r) || \
+            sudo apt-get install -y -qq virtualbox xorriso python3-pil
+          sudo rmmod kvm_intel kvm 2>/dev/null || true
+          sudo modprobe vboxdrv || true
+          VBoxManage --version
+
+      - name: Download ISO and prepare test ISO
+        env:
+          ISO_URL: ${{ inputs.iso_url }}
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq squashfs-tools
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o crowos.iso "$ISO_URL"
+          xorriso -osirrox on -indev crowos.iso \
+            -extract /boot/syslinux/archiso_sys-linux.cfg syslinux.cfg \
+            -extract /crow/x86_64/airootfs.sfs airootfs.sfs 2>/dev/null
+          sed -i 's/quiet splash/quiet splash console=ttyS0 loglevel=7 systemd.journald.forward_to_console=1/g' syslinux.cfg
+          sudo unsquashfs -d sfs airootfs.sfs >/dev/null
+          if grep -q '^initialPartitioningChoice:' sfs/etc/calamares/modules/partition.conf; then
+            sudo sed -i 's/^initialPartitioningChoice:.*/initialPartitioningChoice: erase/' sfs/etc/calamares/modules/partition.conf
+          else
+            echo 'initialPartitioningChoice: erase' | sudo tee -a sfs/etc/calamares/modules/partition.conf >/dev/null
+          fi
+          sudo mksquashfs sfs airootfs-new.sfs -comp zstd -noappend -quiet
+          if xorriso -indev crowos.iso -outdev test.iso -boot_image any replay \
+              -map syslinux.cfg /boot/syslinux/archiso_sys-linux.cfg \
+              -map airootfs-new.sfs /crow/x86_64/airootfs.sfs >xorriso.log 2>&1; then
+            echo "test.iso remastered"
+          else
+            echo "remaster failed"
+            cat xorriso.log || true
+            cp crowos.iso test.iso
+          fi
+
+      - name: Boot live VM, run the installer and boot the installed disk
+        run: |
+          set -u
+          cd "$RUNNER_TEMP"
+          V="VBoxManage"
+          shot() { $V controlvm crowos screenshotpng "$1.png" 2>/dev/null || echo "shot $1 failed"; }
+          key() { $V controlvm crowos keyboardputscancode "$@" 2>/dev/null || true; }
+          typ() { $V controlvm crowos keyboardputstring "$1" 2>/dev/null || true; }
+          enter() { key 1c 9c; }
+          tab() { key 0f 8f; }
+          altn() { key 38 31 b1 b8; }
+          alti() { key 38 17 97 b8; }
+          rm -f vbox-serial.log shot-*.png install-serial.log
+          mkdir -p vm
+          $V createvm --name crowos --ostype ArchLinux_64 --register --basefolder "$RUNNER_TEMP/vm"
+          $V modifyvm crowos --memory 4096 --cpus 2 --vram 128 --graphicscontroller vmsvga \
+            --nic1 nat --audio-enabled off --ioapic on
+          $V modifyvm crowos --uart1 0x3F8 4 --uartmode1 file "$RUNNER_TEMP/vbox-serial.log"
+          $V createmedium disk --filename "$RUNNER_TEMP/vm/disk.vdi" --size 32768
+          $V storagectl crowos --name SATA --add sata --controller IntelAhci
+          $V storageattach crowos --storagectl SATA --port 0 --device 0 --type dvddrive --medium "$RUNNER_TEMP/test.iso"
+          $V storageattach crowos --storagectl SATA --port 1 --device 0 --type hdd --medium "$RUNNER_TEMP/vm/disk.vdi"
+          $V startvm crowos --type headless || exit 1
+
+          echo "--- waiting for live desktop"
+          sleep 165
+          key 01 81
+          sleep 3
+          shot shot-01-desktop
+
+          echo "--- open installer with Alt+F2"
+          key 38 3c bc b8
+          sleep 3
+          shot shot-02-run-dialog
+          typ "/usr/local/bin/crowos-installer -d"
+          sleep 1
+          enter
+          sleep 20
+          shot shot-03-welcome
+
+          echo "--- welcome -> locale"
+          altn
+          sleep 5
+          shot shot-04-locale
+          echo "--- locale -> keyboard"
+          altn
+          sleep 5
+          shot shot-05-keyboard
+          echo "--- keyboard -> partition"
+          altn
+          sleep 6
+          shot shot-06-partition
+
+          echo "--- partition -> users"
+          altn
+          sleep 6
+          shot shot-07-users
+
+          echo "--- fill users page"
+          typ "Crow User"
+          sleep 1
+          tab
+          sleep 1
+          tab
+          sleep 1
+          shot shot-08-users-name-host
+          tab
+          sleep 1
+          typ "crowos1234"
+          tab
+          typ "crowos1234"
+          sleep 1
+          shot shot-09-users-passwords
+          altn
+          sleep 6
+          shot shot-10-summary
+
+          echo "--- start install"
+          alti
+          sleep 3
+          shot shot-11-confirm
+          alti
+          sleep 2
+          enter
+          sleep 5
+          shot shot-12-progress-1
+          sleep 60
+          shot shot-13-progress-60
+          sleep 90
+          shot shot-14-progress-150
+          sleep 90
+          shot shot-15-progress-240
+          sleep 60
+          shot shot-16-finished
+
+          echo "--- serial tail before poweroff"
+          sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' vbox-serial.log | tail -n 40 || true
+          cp vbox-serial.log install-serial.log 2>/dev/null || true
+
+          $V controlvm crowos poweroff 2>/dev/null || $V controlvm crowos acpipowerbutton 2>/dev/null || true
+          sleep 5
+
+          echo "--- boot installed disk (remove ISO)"
+          $V storageattach crowos --storagectl SATA --port 0 --device 0 --type dvddrive --medium emptydrive || true
+          $V startvm crowos --type headless || exit 1
+          sleep 25
+          shot shot-20-installed-grub
+          sleep 55
+          shot shot-21-installed-login
+          enter
+          sleep 6
+          typ "crowos1234"
+          sleep 1
+          shot shot-22-installed-password
+          enter
+          sleep 25
+          shot shot-23-installed-desktop
+          sleep 15
+          shot shot-24-installed-desktop2
+          $V controlvm crowos poweroff 2>/dev/null || true
+
+          ls -la shot-*.png vbox-serial.log install-serial.log 2>/dev/null || true
+          echo "===== install errors in serial log ====="
+          sed 's/\x1b\[[0-9;?]*[a-zA-Z]//g' install-serial.log | grep -iE 'calamares|unpackfs|bootloader|grub|error|failed' | tail -n 120 || true
+          cp -v shot-*.png vbox-serial.log install-serial.log "$GITHUB_WORKSPACE/" 2>/dev/null || true
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: install-test
+          path: |
+            shot-*.png
+            vbox-serial.log
+            install-serial.log
+          if-no-files-found: warn
+          retention-days: 7
