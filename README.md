@@ -20,6 +20,14 @@ Flatpak with Flathub and a Calamares installer.
 
 *The installer at the finish step.*
 
+![CrowOS live desktop in VirtualBox](docs/screenshots/virtualbox-desktop.png)
+
+*The CrowOS live desktop in VirtualBox (1280 x 800).*
+
+![CrowOS installed desktop](docs/screenshots/installed-desktop.png)
+
+*The CrowOS desktop after a successful install.*
+
 > **Early alpha.** The ISO has been boot tested in QEMU (UEFI) and in
 > VirtualBox (BIOS and UEFI). The live session reaches the GNOME desktop.
 > A full install was tested in VirtualBox (BIOS): the installer finishes,
