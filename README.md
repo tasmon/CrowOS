@@ -30,9 +30,10 @@ Flatpak with Flathub and a Calamares installer.
 
 > **Early alpha.** The ISO has been boot tested in QEMU (UEFI) and in
 > VirtualBox (BIOS and UEFI). The live session reaches the GNOME desktop.
-> A full install was tested in VirtualBox (BIOS): the installer finishes,
-> the installed disk boots to the login screen, and the new user reaches the
-> CrowOS desktop. UEFI install and real hardware are not tested yet. Treat
+> A full install was tested in VirtualBox (BIOS) with version 0.1.7: the
+> installer finishes, the installed disk boots to the login screen, the login
+> screen shows the small CrowOS logo, and the new user reaches the CrowOS
+> desktop. UEFI install and real hardware are not tested yet. Treat
 > it as a test build, not a daily system.
 
 ## What you need
