@@ -1,5 +1,5 @@
 NAME="CrowOS"
-PRETTY_NAME="CrowOS 0.1"
+PRETTY_NAME="CrowOS 0.1.7"
 ID=crowos
 ID_LIKE=arch
 BUILD_ID=rolling

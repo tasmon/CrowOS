@@ -30,8 +30,9 @@ primary-color='#0b1220'
 secondary-color='#1b2a4a'
 
 [org/gnome/login-screen]
-logo='/usr/share/pixmaps/crowos-logo.png'
-logo-text='CrowOS'
+# GNOME 51 shows the greeter logo at its own size at the bottom of the login
+# screen. Use the small icon so it stays compact and clear of the user list.
+logo='/usr/share/pixmaps/crowos-logo-64.png'
 disable-user-list=false
 
 [org/gnome/shell]

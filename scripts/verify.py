@@ -420,6 +420,7 @@ def check_staged() -> None:
         "iso/airootfs/usr/share/backgrounds/crowos/crowos-dark.png",
         "iso/airootfs/usr/share/backgrounds/crowos/crowos-light.png",
         "iso/airootfs/usr/share/pixmaps/crowos-logo.png",
+        "iso/airootfs/usr/share/pixmaps/crowos-logo-64.png",
         "iso/airootfs/usr/share/icons/hicolor/scalable/actions/crowos-symbolic.svg",
         "iso/airootfs/usr/share/icons/hicolor/256x256/apps/crowos-logo.png",
         "iso/airootfs/usr/share/gnome-shell/extensions/arcmenu@arcmenu.com/metadata.json",

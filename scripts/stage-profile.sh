@@ -72,6 +72,9 @@ cp "$BRAND/logo/crowos-logo-256.png" \
     "$AI/usr/share/icons/hicolor/256x256/apps/crowos-logo.png"
 cp "$BRAND/logo/crowos-logo-256.png" \
     "$AI/usr/share/pixmaps/crowos-logo.png"
+# GNOME 51 draws the greeter logo at its natural size, so use the 64 px icon.
+cp "$BRAND/logo/crowos-logo-64.png" \
+    "$AI/usr/share/pixmaps/crowos-logo-64.png"
 cp "$BRAND/logo/crowos-logo.svg" \
     "$AI/usr/share/crowos/crowos-logo.svg"
 
