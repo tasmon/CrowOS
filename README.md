@@ -1,8 +1,8 @@
 # CrowOS
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
-[![Latest release](https://img.shields.io/github/v/release/tasmon/crowos?label=release&color=4f8cff)](https://github.com/tasmon/crowos/releases/latest)
-[![Build status](https://img.shields.io/github/actions/workflow/status/tasmon/crowos/build.yml?label=build)](https://github.com/tasmon/crowos/actions/workflows/build.yml)
+[![Latest release](https://img.shields.io/github/v/release/tasmon/Crow-OS?label=release&color=4f8cff)](https://github.com/tasmon/Crow-OS/releases/latest)
+[![Build status](https://img.shields.io/github/actions/workflow/status/tasmon/Crow-OS/build.yml?label=build)](https://github.com/tasmon/Crow-OS/actions/workflows/build.yml)
 [![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)](#known-limits)
 [![Base: Arch Linux](https://img.shields.io/badge/base-Arch%20Linux-1793d1?logo=archlinux&logoColor=white)](https://archlinux.org)
 [![Desktop: GNOME 51](https://img.shields.io/badge/desktop-GNOME%2051-4a86cf?logo=gnome&logoColor=white)](https://www.gnome.org)
@@ -46,7 +46,7 @@ Flatpak with Flathub and a Calamares installer.
 
 ## Download the ISO
 
-1. Open the [Releases page](https://github.com/tasmon/crowos/releases).
+1. Open the [Releases page](https://github.com/tasmon/Crow-OS/releases).
 2. Open the latest release, **CrowOS 0.1.7 (alpha)**.
 3. Download the `.iso` file and `SHA256SUMS` from the Assets list.
 4. Check the download (Linux or macOS):
@@ -167,8 +167,8 @@ Arch Linux is the simplest build host. Run as root on Arch (or an
 ```bash
 pacman -Syu --noconfirm archiso git curl unzip python python-pyyaml \
     python-tinycss2 python-pillow librsvg
-git clone https://github.com/tasmon/crowos.git
-cd crowos
+git clone https://github.com/tasmon/Crow-OS.git
+cd Crow-OS
 sudo bash scripts/build-iso.sh
 ```
 
