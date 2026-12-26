@@ -19,7 +19,7 @@ strings:
   bootloaderEntryName: "CrowOS"
   productUrl: "https://www.linkcore.xyz"
   supportUrl: "mailto:info@linkcore.xyz"
-  releaseNotesUrl: "https://github.com/tasmon/crowos/releases"
+  releaseNotesUrl: "https://github.com/tasmon/Crow-OS/releases"
 
 images:
   productIcon: "logo.png"
