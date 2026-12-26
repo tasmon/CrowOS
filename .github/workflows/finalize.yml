@@ -1,0 +1,51 @@
+name: Finalize README screenshot
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update screenshots and commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -o /tmp/install-test.zip \
+            https://api.github.com/repos/tasmon/crowos/actions/artifacts/17904549939/zip
+          unzip -q -o /tmp/install-test.zip -d /tmp/art
+          cp /tmp/art/shot-25-installed-welcome.png docs/screenshots/installed-desktop.png
+          cp /tmp/art/shot-16-finished.png docs/screenshots/installer-finish.png
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          t = p.read_text(encoding="utf-8")
+          old = "> A full install was tested in VirtualBox (BIOS): the installer finishes,\n> the installed disk boots to the login screen, and the new user reaches the\n> CrowOS desktop."
+          new = "> A full install was tested in VirtualBox (BIOS) with version 0.1.7: the\n> installer finishes, the installed disk boots to the login screen, the login\n> screen shows the small CrowOS logo, and the new user reaches the CrowOS\n> desktop."
+          assert old in t, "README anchor not found"
+          p.write_text(t.replace(old, new), encoding="utf-8")
+          PY
+          git rm -q .github/workflows/install-test.yml .github/workflows/finalize.yml
+          git config user.name "CrowOS Builder"
+          git config user.email "crowos@localhost"
+          git add -A
+          git commit -F - <<'MSG'
+          Update screenshots for 0.1.7 and remove temporary test workflows
+
+          Add the installed desktop and installer finish screenshots from the
+          0.1.7 VirtualBox install test, note the clean login screen in the
+          README, and remove the temporary test workflows.
+
+          🤖 Generated with Freebuff
+          Co-Authored-By: Freebuff <noreply@freebuff.com>
+          MSG
+          git push origin HEAD:main
